@@ -495,10 +495,8 @@ fieldset.field > legend{margin-bottom:8px}
 @keyframes op-failsafe{to{opacity:0;visibility:hidden}}
 .op-lock body{overflow:hidden}
 .opening p{margin:0}
-.opening__wait{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--ink-3)}
+.opening__wait{display:flex;align-items:center;justify-content:center}
 .opening__mark{width:1.25em;text-align:center;font-size:1.25rem;line-height:1;color:var(--accent);font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",sans-serif}
-.opening__label{background:linear-gradient(90deg,var(--ink-3) 0 40%,#d5d2d3 50%,var(--ink-3) 60% 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:op-shimmer 1.4s linear infinite}
-@keyframes op-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 .opening__kw{display:none;font-size:2.5rem;font-weight:900;line-height:1.4;text-align:center;letter-spacing:.04em;font-feature-settings:"palt"}
 .opening.is-kw .opening__wait{display:none}
 .opening.is-kw .opening__kw{display:block}
