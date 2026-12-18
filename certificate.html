@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@1,700;1,800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261218q">
+<link rel="stylesheet" href="css/style.css?v=20261218r">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://zenkaikyo.jp/daigakko/"}, {"@type": "ListItem", "position": 2, "name": "資格と修了", "item": "https://zenkaikyo.jp/daigakko/certificate.html"}]}</script>
 <style>.pv-locked body>*:not(.pv-gate){display:none!important}.pv-gate{display:none}.pv-locked .pv-gate{display:flex}.pv-gate{position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:24px;background:var(--paper-2,#f5f5f7)}.pv-gate__box{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:40px 32px;box-shadow:0 8px 32px rgba(0,0,0,.08);display:grid;gap:16px}.pv-gate__brand{font-weight:900;font-size:1.375rem;line-height:1.3}.pv-gate__brand em{font-style:normal;color:#1d7a45}.pv-gate__brand small{display:inline;font-size:.75rem;margin-left:2px}.pv-gate__lead{color:#4a4245}.pv-gate label{font-weight:700;font-size:.9375rem}.pv-gate input{width:100%;min-height:56px;padding:12px 16px;border:1px solid #c9c9cf;border-radius:10px;font-size:1.25rem;letter-spacing:.3em}.pv-gate input:focus{outline:none;border-color:#1d7a45;box-shadow:0 0 0 3px rgba(29,122,69,.2)}.pv-gate__err{color:#b3261e;font-weight:700}.pv-bar{background:#1f1a1c;color:#fff;font-size:.875rem;text-align:center;padding:8px 16px;line-height:1.6}.pv-bar b{color:#ffb37a}</style><script>(function(){var ok=false;try{ok=localStorage.getItem("dg-preview")==="0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"}catch(e){}if(!ok)document.documentElement.classList.add("pv-locked")})()</script>
@@ -53,7 +53,7 @@
         <h1>資格と修了</h1>
         <p class="page-head__lead">修了の条件と、協会が認定する資格についてです。</p>
       </div>
-      <div class="page-head__photo"><img src="img/present.jpg" alt="" width="1600" height="893" fetchpriority="high" decoding="async" class="shape-wave"><p class="photo-note">写真はイメージです</p></div>
+      <div class="page-head__photo"><picture><source type="image/webp" srcset="img/present-400.webp 400w, img/present-800.webp 800w, img/present-1200.webp 1200w, img/present-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 520px"><img src="img/present.jpg" alt="" width="1600" height="893" fetchpriority="high" decoding="async" class="shape-wave"></picture><p class="photo-note">写真はイメージです</p></div>
     </div>
   </section>
   <section class="sec">
@@ -114,7 +114,7 @@
             <a class="cta-band__sub" href="faq.html#ask">まずは事務局に相談する<span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="cta-band__img"><img src="img/entry.jpg" alt="" width="800" height="800" loading="lazy" decoding="async" class="shape-wave">
+        <div class="cta-band__img"><picture><source type="image/webp" srcset="img/entry-400.webp 400w, img/entry-800.webp 800w" sizes="(max-width: 600px) 300px, 400px"><img src="img/entry.jpg" alt="" width="800" height="800" loading="lazy" decoding="async" class="shape-wave"></picture>
           <p class="ring-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#ring" textLength="236" lengthAdjust="spacing">ENTRY · 1st TERM · ENTRY · 1st TERM · </textPath></text></svg><span class="en">1st</span>受付中</p>
         </div>
       </div>
@@ -140,8 +140,8 @@
   </div>
 </footer>
 <a class="sticky-cta btn btn--fill" href="entry.html" data-sticky-cta>受講を申し込む</a>
-<script src="data/config.js?v=20261218q"></script>
-<script src="js/main.js?v=20261218q"></script>
+<script src="data/config.js?v=20261218r"></script>
+<script src="js/main.js?v=20261218r"></script>
 <script>(function(){var f=document.getElementById("pv-form");if(!f)return;var hex=function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")};if(document.documentElement.classList.contains("pv-locked"))document.getElementById("pv-pass").focus();f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("pv-pass").value.trim();crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(d){var x=hex(d);if(x==="0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"){try{localStorage.setItem("dg-preview",x)}catch(e){}document.documentElement.classList.remove("pv-locked");window.scrollTo(0,0);document.dispatchEvent(new Event("pv-unlocked"))}else{f.querySelector(".pv-gate__err").hidden=false}})})})()</script>
 </body>
 </html>

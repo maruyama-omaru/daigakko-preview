@@ -1,5 +1,5 @@
 /* 全国介護福祉大学校HP の動き
-   - トップを開いたときの動き（星の印・言葉・校名）
+   - トップを開いたときの動き（星の印・言葉・校名。いまは外している＝build.py の OPENING）と、冒頭の写真・見出しの動き
    - ヘッダーの下線・スマホのメニュー・文字を大きく・スマホの申込みボタン
    - 申込みフォーム：選んだものに合わせて項目を出し分け → 確認 → 送信（送信先は data/config.js）
      事業所・法人は「＋ 受講する方を追加」で何人かまとめて申し込める。入力の途中はこのタブの中だけに一時保存する
@@ -16,6 +16,11 @@
      動きを減らす設定の方には、星を止め、言葉もまとめて出して短く終える。
      確認用のプレビューでは、合言葉が通ってから始める（pv-unlocked）。?hold-opening を付けると止めたまま（確認・撮影用） */
   var root = document.documentElement;
+  // ページ内のリンクでなめらかに動くのは、読み込みと書体がそろってから（style.css の html.is-ready）
+  window.addEventListener("load", function () {
+    var go = function () { requestAnimationFrame(function () { root.classList.add("is-ready"); }); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  });
   var opening = document.querySelector(".opening");
   if (opening && root.classList.contains("is-opening")) {
     var opTimers = [], opDone = false, hold = location.search.indexOf("hold-opening") > -1;
@@ -77,6 +82,16 @@
     });
     if (root.classList.contains("pv-locked")) document.addEventListener("pv-unlocked", startOpening, { once: true });
     else startOpening();
+  } else if (root.classList.contains("hero-enter")) {
+    /* オープニングを外しているとき（2026-12-18〜）：冒頭の写真・見出しの動きだけ流す。
+       印 hero-enter は head の中で描く前に付けてある（build.py の opening_head）。ここでは流れ終わったら外し、
+       同じタブでは2回目から流さない。プレビューでは合言葉が通って画面が出てから数える */
+    var heroStart = function () {
+      try { sessionStorage.setItem("dg-hero", "1"); } catch (e) {}
+      setTimeout(function () { root.classList.remove("hero-enter"); }, 2400);
+    };
+    if (root.classList.contains("pv-locked")) document.addEventListener("pv-unlocked", heroStart, { once: true });
+    else heroStart();
   }
 
   /* ---------- ヘッダー：スクロールで下線 ---------- */
