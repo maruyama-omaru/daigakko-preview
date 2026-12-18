@@ -47,6 +47,9 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 
 /* 仮・未定の文字（オレンジ色。公開前に SHOW_TBD を False にして消す） */
 .tbd{color:#b8430d}
+.tbd a{color:inherit}
+/* 画面には出さず、読み上げだけに伝える字 */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .cta-band .tbd,.site-footer .tbd{color:#ffe9cc}
 .photo-note{position:absolute;right:8px;bottom:8px;z-index:3;font-size:.875rem;line-height:1;color:#fff;background:rgba(0,0,0,.6);padding:.375em .75em;border-radius:999px;letter-spacing:.04em}
 
@@ -169,6 +172,9 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .news-body{color:var(--ink-2);max-width:40ic}
 .news-item .more{min-height:44px}
 .news-list--top .news-body,.news-list--top .more{display:none}
+.news-item--link{position:relative}
+.news-item--link .news-title a{color:inherit;text-decoration:none}
+.news-item--link .news-title a::after{content:"";position:absolute;inset:0}
 
 /* ---------- コンセプト・特長 ---------- */
 .concept h2{font-size:2.5rem;font-weight:900;line-height:1.4;max-width:22em;margin-bottom:32px;font-feature-settings:"palt"}
@@ -228,6 +234,10 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .teacher__name{font-weight:900;font-size:1.25rem;margin:4px 0}
 .teacher__theme{color:var(--ink-2)}
 .teacher__word{margin-top:8px;color:var(--ink-2)}
+.teacher--link{position:relative}
+.teacher--link .teacher__name a{color:inherit;text-decoration:none}
+.teacher--link .teacher__name a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.chapter__teacher{margin-top:8px;font-weight:700}
 
 /* ---------- 修了・手順 ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -266,6 +276,9 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .cta-band{background:var(--accent);color:#fff;padding:64px 0}
 .cta-band__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .cta-band__h{font-size:2rem;font-weight:900;line-height:1.4;margin-bottom:8px;font-feature-settings:"palt"}
+.cta-band__btns{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cta-band__sub{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-weight:700;text-underline-offset:4px}
+.cta-band__sub span{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 
 /* ---------- 下層ページの見出し ---------- */
 .page-head{background:var(--paper-2);border-bottom:1px solid var(--line)}
@@ -320,6 +333,19 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .step-bar span{width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink-2);display:flex;align-items:center;justify-content:center;font-size:.875rem;flex:none}
 .step-bar li.is-current,.step-bar li.is-done{border-bottom-color:var(--accent);color:var(--ink)}
 .step-bar li.is-current span,.step-bar li.is-done span{background:var(--accent);color:#fff}
+[data-step-h]:focus,.person__head h3:focus{outline:none}  /* 読み上げの位置を移すための見出し。押せる物ではないので枠は出さない */
+.step-h{margin-top:0}
+.draft-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--accent-pale);border-radius:12px;padding:.5em 1.5em;margin-bottom:24px}
+.draft-note p{font-weight:700}
+.draft-note__clear{min-height:44px;padding:0;border:0;background:none;color:var(--accent-deep);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.persons{margin-top:8px}
+.person{margin-top:32px}
+.person__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.person__head h3{font-size:1.25rem;font-weight:900}
+.person__del{flex:none;min-height:44px;padding:0 1em;border:1px solid #8c8387;border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.add-person{margin-top:24px}
+.persons-note{margin-top:8px;font-size:.875rem;color:var(--ink-3);max-width:40ic}
+.confirm .confirm-next{border-top:1px solid var(--ink);margin-top:24px}
 .form-h{font-size:1.25rem;font-weight:900;margin:32px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .form-box{background:var(--paper-2);border-radius:16px;padding:8px 24px 24px;margin-top:24px}
 .form-box .form-h{margin-top:16px}
@@ -405,6 +431,9 @@ fieldset.field > legend{margin-bottom:8px}
   .btn--line:hover{background:var(--ink);color:#fff}
   .btn--white:hover{background:var(--gold-pale)}
   .more:hover span{transform:translateX(4px)}
+  .cta-band__sub:hover span{transform:translateX(4px)}
+  .news-item--link:hover .news-title a,.teacher--link:hover .teacher__name a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .person__del:hover{border-color:var(--error);color:var(--error)}
   .entrance a:hover{background:var(--paper-2)}
   .entrance a:hover .entrance__arrow{transform:translateX(4px)}
   .mini-chap a:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -488,6 +517,7 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .confirm div{grid-template-columns:1fr;gap:2px}
   .form-box{padding:8px 16px 24px;margin-left:-4px;margin-right:-4px}
   .cta-band .btn{width:100%}
+  .cta-band__btns{width:100%}
   .footer-in{grid-template-columns:1fr;gap:32px}
   .footer-nav a{white-space:normal}
   .footer-bottom{margin-top:40px;padding-bottom:96px}

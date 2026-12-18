@@ -2,6 +2,7 @@
    くらコレ HP の main.js をもとに、この学校で使うところだけを残した。
    - ヘッダーの下線・スマホのメニュー・文字を大きく・スマホの申込みボタン
    - 申込みフォーム：選んだものに合わせて項目を出し分け → 確認 → 送信（送信先は data/config.js）
+     事業所・法人は「＋ 受講する方を追加」で何人かまとめて申し込める。入力の途中はこのタブの中だけに一時保存する
    - よくある質問の開閉・スクロールで静かに出す */
 (function () {
   "use strict";
@@ -107,6 +108,9 @@
   // 送信先は data/config.js の formEndpoint（Google の仕組みの URL）。空のあいだは試作として送らない
   var ENDPOINT = (window.DAIGAKKO_CONFIG || {}).formEndpoint || "";
   var MSG_REQUIRED = "入力が必要な項目があります。赤い枠の項目と、必須の選択をご確認ください。";
+  var MAX_PERSONS = Number(form.getAttribute("data-max-persons")) || 12;
+  var DRAFT_KEY = "dg-entry-draft";
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   // data-show-if="名前:値|値" … その名前で選ばれている値が合うときだけ出す。隠れた項目は送らない・チェックしない
   var conds = form.querySelectorAll("[data-show-if]");
@@ -119,20 +123,53 @@
     }
     return els[0].value;
   };
+
+  /* --- 事業所・法人：受講する方を追加（2人目から。名前は name_2 のように番号をつけて送る） --- */
+  var personsBox = form.querySelector("[data-persons]");
+  var tpl = document.getElementById("person-tpl");
+  var addB = form.querySelector("[data-add-person]");
+  var p1Tag = form.querySelector("[data-p1-tag]");
+  var SFX = /_\d+$/;
+  var extras = function () { return personsBox ? personsBox.querySelectorAll("[data-person]") : []; };
+  // いま送る対象になっている追加の人数（「個人」に戻すと隠れて、送らない）。
+  // 確認の画面では入力の画面ごと隠れるので、出し分け（data-show-if）で隠れているかだけを見る
+  var extrasActive = function () { return personsBox && !personsBox.closest("[data-show-if][hidden]") ? extras().length : 0; };
+  var addPerson = function () {
+    personsBox.insertAdjacentHTML("beforeend", tpl.innerHTML.replace(/__N__/g, String(extras().length + 2)));
+    return personsBox.lastElementChild;
+  };
+  var readPerson = function (box) {
+    var o = {};
+    each(box.querySelectorAll("input, select, textarea"), function (el) { o[el.name.replace(SFX, "")] = el.value; });
+    return o;
+  };
+  var writePerson = function (box, o) {
+    each(box.querySelectorAll("input, select, textarea"), function (el) {
+      var k = el.name.replace(SFX, "");
+      if (o[k] != null) el.value = o[k];
+    });
+  };
+  var updatePersons = function () {
+    if (!personsBox) return;
+    addB.hidden = extras().length + 1 >= MAX_PERSONS;
+    p1Tag.hidden = extrasActive() === 0;
+  };
+
   var applyConds = function () {
     // 入れ子になっていても正しく決まるよう、外側から順に2回まわす
     for (var pass = 0; pass < 2; pass++) {
-      conds.forEach(function (box) {
+      each(conds, function (box) {
         var p = box.getAttribute("data-show-if").split(":");
         var on = p[1].split("|").indexOf(valueOf(p[0])) >= 0;
         var parentHidden = box.parentElement.closest("[data-show-if][hidden]");
         box.hidden = !on || !!parentHidden;
       });
     }
-    form.querySelectorAll("input, select, textarea").forEach(function (el) {
+    each(form.querySelectorAll("input, select, textarea"), function (el) {
       if (el.type === "hidden" || el.name === "website") return;
       el.disabled = !!el.closest("[hidden]");
     });
+    updatePersons();
   };
   // 項目ごとのエラー文（項目のすぐ下に出し、読み上げでも分かるよう aria-invalid と aria-describedby をつなぐ）
   var groupOf = function (el) {
@@ -149,7 +186,7 @@
       else { el.closest(".field").appendChild(p); }
     }
     p.textContent = msg; p.hidden = false;
-    groupOf(el).forEach(function (t) {
+    each(groupOf(el), function (t) {
       t.setAttribute("aria-invalid", "true");
       var d = (t.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
       if (d.indexOf(id) < 0) { d.push(id); t.setAttribute("aria-describedby", d.join(" ")); }
@@ -160,12 +197,50 @@
     var id = (el.type === "radio" ? el.name : (el.id || el.name)) + "-err";
     var p = document.getElementById(id);
     if (p) p.hidden = true;
-    groupOf(el).forEach(function (t) {
+    each(groupOf(el), function (t) {
       t.removeAttribute("aria-invalid");
       var d = (t.getAttribute("aria-describedby") || "").split(" ").filter(function (x) { return x && x !== id; });
       if (d.length) t.setAttribute("aria-describedby", d.join(" ")); else t.removeAttribute("aria-describedby");
     });
   };
+  var clearAllErr = function () {
+    each(form.querySelectorAll("[aria-invalid]"), clearErr);
+    each(form.querySelectorAll(".is-invalid"), function (el) { el.classList.remove("is-invalid"); });
+    each(form.querySelectorAll(".is-invalid-group"), function (el) { el.classList.remove("is-invalid-group"); });
+  };
+
+  /* --- 入力の途中を、このタブの中だけに一時保存（タブを閉じると消える。同意のチェックは保存しない） --- */
+  var draftNote = form.querySelector("[data-draft-note]");
+  var saveDraft = function () {
+    try {
+      var d = { v: {}, extras: extras().length };
+      each(form.querySelectorAll("input, select, textarea"), function (el) {
+        if (!el.name || el.name === "website" || el.type === "hidden" || el.type === "checkbox") return;
+        if (el.type === "radio") { if (el.checked) d.v[el.name] = el.value; return; }
+        if (el.value) d.v[el.name] = el.value;
+      });
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (e) {}
+  };
+  var dropDraft = function () { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {} };
+  var loadDraft = function () {
+    var d = null;
+    try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+    if (!d || typeof d.v !== "object" || !d.v) return false;
+    var n = Math.min(Math.max(Number(d.extras) || 0, 0), MAX_PERSONS - 1);
+    if (personsBox) for (var i = 0; i < n; i++) addPerson();
+    var typed = false;
+    Object.keys(d.v).forEach(function (k) {
+      if (!/^[a-z_0-9]+$/.test(k)) return;
+      var v = String(d.v[k]);
+      each(form.querySelectorAll('[name="' + k + '"]'), function (el) {
+        if (el.type === "radio") { el.checked = el.value === v; }
+        else { el.value = v; typed = typed || v !== ""; }
+      });
+    });
+    return typed;
+  };
+
   form.addEventListener("change", function (e) {
     applyConds();
     var t = e.target;
@@ -173,8 +248,40 @@
     var chk = t.closest(".check"); if (chk) chk.classList.remove("is-invalid");
     var grp = t.closest(".choices"); if (grp) grp.classList.remove("is-invalid-group");
     clearErr(t);
+    saveDraft();
   });
-  form.addEventListener("input", function (e) { e.target.classList.remove("is-invalid"); clearErr(e.target); });
+  form.addEventListener("input", function (e) { e.target.classList.remove("is-invalid"); clearErr(e.target); saveDraft(); });
+
+  if (personsBox) {
+    addB.addEventListener("click", function () {
+      if (extras().length + 1 >= MAX_PERSONS) return;
+      var box = addPerson();
+      applyConds(); saveDraft();
+      box.querySelector("input").focus();
+    });
+    personsBox.addEventListener("click", function (e) {
+      var del = e.target.closest("[data-del-person]");
+      if (!del) return;
+      var box = del.closest("[data-person]");
+      var list = Array.prototype.map.call(extras(), readPerson);
+      var idx = Array.prototype.indexOf.call(extras(), box);
+      var filled = Object.keys(list[idx]).some(function (k) { return list[idx][k]; });
+      if (filled && !window.confirm((idx + 2) + "人目の方の入力内容を消します。よろしいですか？")) return;
+      list.splice(idx, 1);
+      // 番号を詰めて作り直す（3人目を消したら、4人目が3人目になる）
+      personsBox.innerHTML = "";
+      list.forEach(function (o) { writePerson(addPerson(), o); });
+      applyConds(); saveDraft();
+      var next = extras()[idx] || extras()[idx - 1];
+      (next ? next.querySelector("h3") : addB).focus();
+    });
+  }
+
+  if (loadDraft()) {
+    draftNote.hidden = false;
+    // 出したあとで文を入れると、読み上げでも伝わる
+    setTimeout(function () { form.querySelector("[data-draft-msg]").textContent = "入力の途中だった内容を戻しました。"; }, 50);
+  }
   applyConds();
 
   var steps = form.querySelectorAll("[data-step]");
@@ -185,11 +292,23 @@
   var errEl = form.querySelector(".cform-error");
   var cur = 0;
 
+  form.querySelector("[data-draft-clear]").addEventListener("click", function () {
+    if (!window.confirm("入力した内容をすべて消して、最初から入力しますか？")) return;
+    form.reset();
+    if (personsBox) personsBox.innerHTML = "";
+    clearAllErr();
+    dropDraft();
+    draftNote.hidden = true;
+    errEl.hidden = true;
+    applyConds();
+    steps[0].querySelector("[data-step-h]").focus();
+  });
+
   var okEmail = function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); };
   var okTel = function (v) { return /^[0-9０-９\-－ー‐（）()+＋\s]{10,}$/.test(v); };
   var check = function (box) {
     var bad = [], seen = {};
-    box.querySelectorAll("[required]").forEach(function (el) {
+    each(box.querySelectorAll("[required]"), function (el) {
       if (el.disabled || el.closest("[hidden]")) return;
       if (el.type === "radio") { if (seen[el.name]) return; seen[el.name] = true; }
       var ok, msg = "";
@@ -216,6 +335,17 @@
     errEl.hidden = false;
     if (focusEl) focusEl.focus({ preventScroll: false });
   };
+  // 送れなかったときは、その場で電話できるよう番号をリンクにして出す
+  var showSendError = function () {
+    var tel = form.getAttribute("data-tel") || "";
+    errEl.textContent = "";
+    errEl.appendChild(document.createTextNode("送信できませんでした。時間をおいてもう一度お試しいただくか、お電話（"));
+    var a = document.createElement("a");
+    a.href = "tel:" + tel; a.textContent = tel;
+    errEl.appendChild(a);
+    errEl.appendChild(document.createTextNode("）でご連絡ください。"));
+    errEl.hidden = false;
+  };
 
   var labelOf = function (el) {
     var t;
@@ -226,11 +356,14 @@
       var l = form.querySelector('label[for="' + el.id + '"]');
       t = l ? l.textContent : el.name;
     }
-    return t.replace(/必須|任意/g, "").trim();
+    t = t.replace(/必須|任意/g, "").trim();
+    // 何人かまとめて申し込むときは、1人目にも「1人目の」をつける（2人目以降はラベルに入っている）
+    if (extrasActive() && el.closest("[data-person1]")) t = "1人目の" + t;
+    return t;
   };
   var buildConfirm = function () {
     var dl = form.querySelector("[data-confirm]"), seen = {}, html = "";
-    steps[0].querySelectorAll("input, select, textarea").forEach(function (el) {
+    each(steps[0].querySelectorAll("input, select, textarea"), function (el) {
       if (el.disabled || !el.name || seen[el.name] || el.type === "hidden" || el.name === "website" || el.closest("[data-show-if][hidden]")) return;
       if (el.type === "checkbox") return; // 同意の印は確認に出さない
       seen[el.name] = true;
@@ -240,21 +373,34 @@
         v = c ? c.value : "";
       } else { v = el.value.trim(); }
       if (!v) return;
-      html += "<div><dt>" + esc(labelOf(el)) + "</dt><dd>" + esc(v).replace(/\n/g, "<br>") + "</dd></div>";
+      // 2人目以降は、その人の最初の行の上に区切りの線を入れる
+      var cls = el.closest("[data-person]") && /^name_\d+$/.test(el.name) ? ' class="confirm-next"' : "";
+      html += "<div" + cls + "><dt>" + esc(labelOf(el)) + "</dt><dd>" + esc(v).replace(/\n/g, "<br>") + "</dd></div>";
     });
     dl.innerHTML = html;
   };
 
+  // 手順を切り替えたら、その手順の見出しに読み上げの位置を移す（画面のスクロールは別に行う）
   var show = function (n, scroll) {
     cur = n;
-    steps.forEach(function (s, i) { s.hidden = i !== n; });
-    bar.forEach(function (li, i) { li.classList.toggle("is-current", i === n); li.classList.toggle("is-done", i < n); });
+    each(steps, function (s, i) { s.hidden = i !== n; });
+    each(bar, function (li, i) { li.classList.toggle("is-current", i === n); li.classList.toggle("is-done", i < n); });
     prevB.hidden = n !== 1;
     nextB.hidden = n !== 0;
     submitB.hidden = n !== 1;
     errEl.hidden = true;
     if (n === 1) buildConfirm();
-    if (scroll) form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    if (scroll) {
+      var h = steps[n].querySelector("[data-step-h]");
+      if (h) h.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  };
+  var done = function (text) {
+    show(2, true);
+    prevB.hidden = true; submitB.hidden = true;
+    if (text) form.querySelector("[data-done-text]").textContent = text;
+    dropDraft();
   };
 
   nextB.addEventListener("click", function () {
@@ -273,10 +419,7 @@
     if (form.querySelector('[name="website"]').value) return;
 
     if (!ENDPOINT) {
-      show(2, true);
-      prevB.hidden = true; submitB.hidden = true;
-      form.querySelector("[data-done-text]").textContent =
-        "（試作）入力内容のチェックは通りました。送信先の設定がすんだら、実際に送れるようになります。";
+      done("（試作）入力内容のチェックは通りました。送信先の設定がすんだら、実際に送れるようになります。");
       return;
     }
     // 同じ名前の項目は「、」でつなげて1つにして送る
@@ -289,12 +432,9 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) throw new Error("ng");
-        show(2, true);
-        prevB.hidden = true; submitB.hidden = true;
+        done("");
       })
-      .catch(function () {
-        showError("送信できませんでした。時間をおいてもう一度お試しいただくか、お電話でご連絡ください。");
-      })
+      .catch(function () { showSendError(); })
       .then(function () {
         submitB.disabled = false; prevB.disabled = false;
         submitB.textContent = "この内容で申し込む";
