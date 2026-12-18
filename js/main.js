@@ -1,5 +1,6 @@
 /* 全国介護福祉大学校（仮称）HP の動き
    くらコレ HP の main.js をもとに、この学校で使うところだけを残した。
+   - トップを開いたときの動き（星の印・言葉・校名）
    - ヘッダーの下線・スマホのメニュー・文字を大きく・スマホの申込みボタン
    - 申込みフォーム：選んだものに合わせて項目を出し分け → 確認 → 送信（送信先は data/config.js）
      事業所・法人は「＋ 受講する方を追加」で何人かまとめて申し込める。入力の途中はこのタブの中だけに一時保存する
@@ -10,6 +11,71 @@
   var esc = function (s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   };
+
+  /* ---------- トップを開いたときの動き（同じタブで1回だけ。押すか、キーを押せば飛ばせる） ----------
+     星の印がくるくる形を変える → 言葉が1文字ずつ出る → 校名 → 消える。
+     動きを減らす設定の方には、星を止め、言葉もまとめて出して短く終える。
+     確認用のプレビューでは、合言葉が通ってから始める（pv-unlocked）。?hold-opening を付けると止めたまま（確認・撮影用） */
+  var root = document.documentElement;
+  var opening = document.querySelector(".opening");
+  if (opening && root.classList.contains("is-opening")) {
+    var opTimers = [], opDone = false, hold = location.search.indexOf("hold-opening") > -1;
+    var later = function (f, ms) { opTimers.push(setTimeout(f, ms)); };
+    var closeOpening = function () {
+      if (opDone) return;
+      opDone = true;
+      opTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+      opening.classList.add("is-out");
+      try { sessionStorage.setItem("dg-opening", "1"); } catch (e) {}
+      setTimeout(function () { root.classList.remove("is-opening", "op-lock"); }, 650);
+    };
+    var startOpening = function () {
+      root.classList.add("op-lock");
+      var mark = opening.querySelector(".opening__mark");
+      var kw = opening.querySelector(".opening__kw");
+      var STAR = ["·", "✢", "✶", "✻", "✽", "✻", "✶", "✢"], k = 0, n = 0;
+      if (!reduceMotion) {
+        opTimers.push(setInterval(function () { k = (k + 1) % STAR.length; mark.textContent = STAR[k]; }, 120));
+        // 言葉を1文字ずつ span に分けて、少しずつ遅らせて出す
+        var walk = function (node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+              var frag = document.createDocumentFragment();
+              c.textContent.split("").forEach(function (ch) {
+                var sp = document.createElement("span");
+                sp.className = "ch"; sp.textContent = ch;
+                sp.style.animationDelay = (n * 0.06).toFixed(2) + "s"; n++;
+                frag.appendChild(sp);
+              });
+              node.replaceChild(frag, c);
+            } else { walk(c); }
+          });
+        };
+        walk(kw);
+      }
+      var shown = false;
+      var showWords = function () {
+        if (shown || opDone) return;
+        shown = true;
+        opening.classList.add("is-kw");
+        var after = reduceMotion ? 0 : n * 60 + 500;
+        later(function () { opening.classList.add("is-brand"); }, after);
+        if (!hold) later(closeOpening, after + (reduceMotion ? 1000 : 1200));
+      };
+      // 文字の書体が届くのを少しだけ待つ（届かなくても1.6秒で出す）
+      later(function () {
+        if (!document.fonts || document.fonts.status === "loaded") showWords();
+        else document.fonts.ready.then(showWords);
+      }, reduceMotion ? 200 : 1000);
+      later(showWords, 1600);
+    };
+    opening.addEventListener("click", closeOpening);
+    document.addEventListener("keydown", function () {
+      if (root.classList.contains("op-lock")) closeOpening();
+    });
+    if (root.classList.contains("pv-locked")) document.addEventListener("pv-unlocked", startOpening, { once: true });
+    else startOpening();
+  }
 
   /* ---------- ヘッダー：スクロールで下線 ---------- */
   var header = document.querySelector(".site-header");
