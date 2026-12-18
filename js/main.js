@@ -29,7 +29,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !drawer.hidden) { setMenu(false); toggle.focus(); }
   });
-  window.matchMedia("(min-width: 1081px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  window.matchMedia("(min-width: 1101px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
 
   /* ---------- 文字の大きさ（大・標準）。見る人のブラウザだけに覚える ---------- */
   var fsBtns = document.querySelectorAll("[data-fs-toggle]");
