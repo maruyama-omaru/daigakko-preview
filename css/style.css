@@ -391,7 +391,50 @@ dd .cnotes{margin-top:12px;font-size:.875rem;color:var(--ink-2)}
 .keys dd{font-weight:900;font-size:1.25rem;line-height:1.4;margin-top:4px}
 .map{margin-top:24px;border-radius:16px;overflow:hidden;background:var(--paper-2)}
 .map iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
-.map-link{margin-top:8px}
+
+/* ---------- 会場・アクセス（会場と住所・地図を開くボタン／地図／行き方の図／お車の方へ） ---------- */
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:center}
+.access__name{display:flex;gap:16px;align-items:flex-start}
+.access__name strong{display:block;font-size:1.25rem;font-weight:900;line-height:1.4;margin-bottom:4px}
+.access__pin{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff}
+.access__pin .ic{width:28px;height:28px}
+.access__lead{margin-top:24px;font-weight:700;word-break:auto-phrase}
+.access__btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.access__btns .btn{width:100%;white-space:normal;text-align:center}
+.access__note{margin-top:8px;font-size:.875rem;color:var(--ink-3)}
+.access__map{margin-top:0;border-radius:24px}
+.access__map iframe{aspect-ratio:4/3}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.route{border:1px solid var(--line);border-radius:24px;padding:32px}
+.route__h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:1.25rem;font-weight:900;margin-bottom:24px}
+.route__ic{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--accent-pale);color:var(--accent)}
+.route__ic .ic{width:28px;height:28px}
+.route__tag{font-size:.875rem;font-weight:700;color:var(--accent-deep);border:1px solid #a9d3b9;border-radius:999px;padding:1px 12px}
+/* 停留所・駅＝丸、乗り物＝実線、歩く＝点線。線は左の 16px の位置にそろえる */
+.route__line li{position:relative;padding-left:44px}
+.route__stop strong{display:block;font-weight:700}
+.route__stop::before{content:"";position:absolute;left:7px;top:.45em;width:18px;height:18px;border-radius:50%;border:3px solid var(--accent);background:#fff;box-sizing:border-box;z-index:1}
+.route__stop:not(.route__stop--goal)::after{content:"";position:absolute;left:15px;top:.9em;bottom:0;width:2px;background:var(--accent)}
+.route__stop:has(+ .route__ride--walk)::after{background:none;border-left:2px dashed var(--accent);width:0}
+.route__stop--goal::before{left:4px;top:.3em;width:24px;height:24px;border:0;background:var(--accent);box-shadow:0 0 0 4px var(--accent-pale)}
+.route__stop--goal strong{color:var(--accent-deep);font-size:1.25rem;font-weight:900;line-height:1.4}
+.route__ride{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:12px;padding-bottom:12px;font-size:.875rem;font-weight:700;color:var(--ink-2)}
+.route__ride::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:var(--accent)}
+.route__ride--walk::before{background:none;border-left:2px dashed var(--accent);width:0}
+.route__ride-ic{flex:none;width:22px;height:22px;color:var(--accent)}
+.route__ride small{flex-basis:100%;font-weight:400}
+.access-car{display:flex;gap:16px;align-items:flex-start;margin-top:24px;background:var(--paper-2);border-radius:24px;padding:24px 32px}
+.access-car strong{display:block;margin-bottom:4px}
+.access-car > span:last-child{max-width:40ic}
+.access-car__ic{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink-2)}
+.access-car__ic .ic{width:28px;height:28px}
+
+/* ---------- このページの内容（募集要項の冒頭の目次） ---------- */
+.pnav{border-bottom:1px solid var(--line)}
+.pnav ul{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px;padding-bottom:24px}
+.pnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;font-weight:700;text-decoration:none;
+  transition:border-color .2s var(--ease-out),color .2s var(--ease-out),transform .16s var(--ease-out)}
+.pnav a:active{transform:scale(.97)}
 
 /* ---------- 事業所の帯 ---------- */
 .office-band{display:grid;grid-template-columns:1fr 1fr;background:var(--paper-2)}
@@ -624,6 +667,7 @@ fieldset.field > legend{margin-bottom:8px}
 
 /* ---------- マウスで指す端末だけの動き（指で触る端末では動かさない） ---------- */
 @media (hover:hover) and (pointer:fine){
+  .pnav a:hover{border-color:var(--accent);color:var(--accent)}
   .rm-row:hover .rm-title{color:var(--accent)}
   .rm-row:hover .rm-cell:not(.rm-cell--start):not(.rm-cell--exam){background:#d3e9db}
   .gnav a:hover::after{transform:scaleX(1)}
@@ -748,6 +792,8 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .is-entry .sticky-cta{display:none}
 }
 @media (max-width:900px){
+  .access{grid-template-columns:1fr;gap:32px}
+  .routes{grid-template-columns:1fr;margin-top:40px}
   .rm-head{display:none}
   .rm-rows{border-top:1px solid var(--ink)}
   .rm-row{grid-template-columns:1fr;padding:16px 0}
@@ -771,6 +817,11 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .flow__t{margin:4px 0 8px}
 }
 @media (max-width:600px){
+  .route{padding:24px 20px;border-radius:20px}
+  .access-car{padding:20px;border-radius:20px}
+  .access__map{border-radius:20px}
+  .pnav ul{padding-top:16px;padding-bottom:16px}
+  .pnav a{padding:0 14px;font-size:.875rem}
   .ctable tbody th{width:8em;padding-right:16px}
   .ctable--s tbody th{width:7em}
   .tslider{--gap:16px}
