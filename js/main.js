@@ -190,6 +190,7 @@
     };
     var paint = function () {
       tRaf = 0;
+      if (unit <= 0) measure();   // 見えていない間に測ると 0 になるので、測り直す
       var c = track.scrollLeft + half, best = 0, bestD = Infinity;
       slides.forEach(function (s, i) {
         var d = Math.abs(mids[i] - c) / unit, p = Math.max(0, 1 - d);
@@ -204,6 +205,7 @@
     // instant＝キーボードから（すっと動かさない）
     var goTo = function (i, instant) {
       i = Math.max(0, Math.min(slides.length - 1, i));
+      if (unit <= 0) measure();
       tGoal = i;
       track.scrollTo({ left: mids[i] - half, behavior: (reduceMotion || instant) ? "auto" : "smooth" });
     };
@@ -234,12 +236,17 @@
       goTo(i, true);
     });
     tsl.classList.add("is-ready");
-    measure();
-    // 広い画面では左右に人が見えるので、真ん中あたりの人から始める（左側が空かないように）。スマホは1人目から
-    if (window.matchMedia("(min-width: 901px)").matches && slides.length > 2) {
-      track.scrollLeft = mids[Math.floor((slides.length - 1) / 2)] - half;
-    }
-    paint();
+    var startSlider = function () {
+      measure();
+      // 広い画面では左右に人が見えるので、真ん中あたりの人から始める（左側が空かないように）。スマホは1人目から
+      if (window.matchMedia("(min-width: 901px)").matches && slides.length > 2) {
+        track.scrollLeft = mids[Math.floor((slides.length - 1) / 2)] - half;
+      }
+      paint();
+    };
+    // 確認用のプレビューでは、合言葉が通って画面が見えてから測る
+    if (root.classList.contains("pv-locked")) document.addEventListener("pv-unlocked", startSlider, { once: true });
+    else startSlider();
   }
 
   /* ---------- スクロールで静かに出す（トップだけ。読む所は動かさない） ----------
