@@ -1,5 +1,5 @@
 /* 全国介護福祉大学校HP
-   案B（くらコレに寄せた案）の組み方：白地・墨色・差し色は協会ロゴの緑を深くした1色・金の細線・
+   組み方：白地・墨色・差し色は協会ロゴの緑を深くした1色・金の細線・
    Roboto 斜体の英字・丸いボタン・太さ900の見出し・写真が白く溶ける。
    文字の大きさ・余白は docs/style/spacing-typography-rules.md（本文16px・注14px以上・押せる所44px以上）。 */
 
@@ -101,7 +101,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .header-cta{min-height:44px;padding:0 1.25em}
 .more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:48px;color:var(--ink)}
 .more{gap:12px}
-/* 丸の中の矢印：マウスで指すと丸が緑に塗られ、矢印が右へ抜けて左から戻る（プラム・And One と同じ考え方） */
+/* 丸の中の矢印：マウスで指すと丸が緑に塗られ、矢印が右へ抜けて左から戻る */
 .arrow-c{position:relative;flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:.875rem;overflow:hidden;transition:background-color .25s ease,color .25s ease}
 .arrow-c i,.entrance__arrow i{position:relative;display:block;font-style:normal;transition:transform .2s var(--ease-out)}
 .arrow-c i::before,.entrance__arrow i::before{content:"→";position:absolute;top:0;left:-28px}
