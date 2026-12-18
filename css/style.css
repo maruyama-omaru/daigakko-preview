@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:cal
 html.is-large{font-size:112.5%}
 body{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:1rem;line-height:1.85;letter-spacing:.02em;color:var(--ink);background:#fff;
   overflow-wrap:anywhere;line-break:strict}
-h1,h2,h3,.cta-band__h,.faq-item summary,.mini-chap strong,.news-title,.eyebrow,.hero__sub,.page-head__lead{word-break:auto-phrase}
+h1,h2,h3,.cta-band__h,.faq-item summary,.mini-chap strong,.news-title,.eyebrow,.hero__sub,.page-head__lead,.footer-tag{word-break:auto-phrase}
 h1,h2,h3{line-height:1.5}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0}
@@ -36,9 +36,9 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .skip{position:absolute;left:8px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none}
 .skip:focus{top:8px}
 
-/* 仮・未定の印（公開前に消す） */
-.tbd{background:#fff3b0;box-shadow:0 0 0 2px #fff3b0;border-radius:2px;color:var(--ink)}
-.tbd::before{content:"仮";display:inline-block;font-size:.75rem;font-weight:700;line-height:1.5;background:#b58900;color:#fff;border-radius:3px;padding:0 4px;margin-right:4px;vertical-align:.1em;letter-spacing:0}
+/* 仮・未定の文字（オレンジ色。公開前に SHOW_TBD を False にして消す） */
+.tbd{color:#b8430d}
+.cta-band .tbd,.site-footer .tbd{color:#ffe9cc}
 .photo-note{position:absolute;right:12px;bottom:10px;z-index:3;font-size:.875rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:999px;letter-spacing:.04em}
 
 /* ---------- ヘッダー ---------- */
@@ -230,7 +230,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .dl dd small{margin-top:2px}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .keys div:last-child{grid-column:1/-1}
-.keys dd small{display:inline;font-size:.875rem;font-weight:700}
+.keys dd small{display:inline;font-size:.875rem;font-weight:700;white-space:nowrap}
 .keys div{background:var(--paper-2);border-radius:16px;padding:20px}
 .keys dt{font-size:.875rem;color:var(--ink-3);font-weight:700}
 .keys dd{font-weight:900;font-size:1.125rem;line-height:1.5;margin-top:4px}
