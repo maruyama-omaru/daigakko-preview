@@ -264,6 +264,10 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .teacher__name{font-weight:900;font-size:1.25rem;margin:4px 0}
 .teacher__theme{color:var(--ink-2)}
 .teacher__word{margin-top:8px;color:var(--ink-2)}
+.teacher__img img{transition:transform .7s var(--ease-out)}
+.teacher__go{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;color:var(--accent)}
+.teacher__go span{transition:transform .3s var(--ease-out)}
+.teachers--3{grid-template-columns:repeat(3,1fr)}
 .teacher--link{position:relative}
 .teacher--link .teacher__name a{color:inherit;text-decoration:none}
 .teacher--link .teacher__name a::after{content:"";position:absolute;inset:0;border-radius:16px}
@@ -566,6 +570,9 @@ fieldset.field > legend{margin-bottom:8px}
   .news-card:hover .news-card__thumb img,.tslide.is-active:hover .tslide__img img{transform:scale(1.04)}
   .tslide:not(.is-active):hover .tslide__in{transform:translateY(-4px)}
   .tslide.is-active:hover .tslide__go span{transform:translateX(4px)}
+  .teacher--link:hover .teacher__img img{transform:scale(1.04)}
+  .teacher--link:hover .teacher__go span{transform:translateX(4px)}
+  .t-hero__chap a:hover{border-color:var(--accent)}
   .cta-band__sub:hover span{transform:translateX(4px)}
   .news-item--link:hover .news-title a,.news-card:hover .news-title a,.teacher--link:hover .teacher__name a,.tslide.is-active:hover .teacher__name a{color:var(--accent);background-size:100% 1px}
   .person__del:hover{border-color:var(--error);color:var(--error)}
@@ -574,6 +581,49 @@ fieldset.field > legend{margin-bottom:8px}
   .mini-chap a:hover{border-color:var(--accent);transform:translateY(-2px)}
   .toc a:hover{color:var(--accent)}
   .crumbs a:hover,.footer-nav a:hover,.footer-org__name a:hover,.footer-bottom a:hover{text-decoration:underline}
+}
+
+/* ---------- 講師1人ずつのページ（teacher-t1.html など） ---------- */
+.t-hero>.wrap{padding-top:40px;padding-bottom:64px}
+.t-hero__in{display:grid;grid-template-columns:1fr minmax(0,400px);gap:32px 64px;align-items:center}
+.t-hero h1{margin-bottom:4px}
+.t-hero__kana{color:var(--ink-3);font-size:.875rem;letter-spacing:.1em}
+.t-hero__posts{display:grid;gap:4px;margin-top:24px;color:var(--ink-2)}
+.t-hero__chap{margin-top:24px}
+.t-hero__chap a{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:8px 24px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;text-decoration:none;transition:border-color .2s ease,transform .16s var(--ease-out)}
+.t-hero__chap a:active{transform:scale(.97)}
+.t-hero__chap a span{color:var(--accent)}
+.t-hero__img{position:relative}
+.t-hero__img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.t-hero__img--none{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:.875rem;font-weight:700;background:repeating-linear-gradient(45deg,#fff 0 12px,#eeeef1 12px 24px)}
+.t-hero__img .photo-note{right:10%;bottom:8%}
+/* 広い画面：左に ひとこと・プロフィール、右に担当する章（スクロールしても見えるまま） */
+.t-body{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"word chap" "prof chap";grid-template-rows:auto 1fr;gap:64px;align-items:start}
+.t-word{grid-area:word}
+.t-prof-sec{grid-area:prof}
+.t-chap-sec{grid-area:chap;position:sticky;top:calc(var(--head-h) + 24px)}
+.t-word{background:var(--gold-pale);border-radius:24px;padding:40px}
+.t-word__txt{font-size:1.25rem;font-weight:700;max-width:36ic}
+.t-prof__career p+p{margin-top:1em}
+.t-prof__list{display:grid;gap:4px}
+.t-prof__list li{position:relative;padding-left:1.25em}
+.t-prof__list li::before{content:"";position:absolute;left:.25em;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.t-chap{border:1px solid var(--line);border-radius:24px;padding:32px}
+.t-chap__h{font-size:1.25rem;font-weight:900;margin:8px 0 8px;font-feature-settings:"palt"}
+.t-chap .sessions li{grid-template-columns:4.2em 1fr;gap:8px;padding:12px 0}
+.t-chap .sessions li:first-child{padding-top:0}
+.t-chap__aim{color:var(--ink-2);margin-bottom:24px}
+.t-chap .chal{margin-top:24px}
+.t-chap .more{display:flex;width:fit-content;margin-top:16px}
+.t-chap + .note{margin-top:16px}
+
+/* 講師の写真が、一覧・トップのスライダーから講師ページへつながって動く（main.js の pageswap）。
+   ページ全体は短く入れかわり、写真だけが移って広がる。対応していないブラウザ・動きを減らす設定では、いつもどおり切り替わる */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .t-hero__img{view-transition-name:tphoto}
+  ::view-transition-group(tphoto){animation-duration:.5s;animation-timing-function:var(--ease-in-out)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s;animation-timing-function:var(--ease-out)}
 }
 
 /* ---------- 幅ごと ---------- */
@@ -613,6 +663,11 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .chapter{grid-template-columns:1fr;gap:24px}
   .chapter__head h2{font-size:1.5rem}
   .chal{grid-column:1}
+  .t-hero__in{grid-template-columns:1fr minmax(0,320px);gap:32px 40px}
+  .t-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"word" "prof" "chap";grid-template-rows:auto;gap:64px}
+  .t-body>*{max-width:812px}
+  .t-chap-sec{position:static}
+  .t-chap__h{font-size:1.5rem}
   .office-band{grid-template-columns:1fr}
   .office-band__photo img{min-height:0;aspect-ratio:16/10}
   .office-band__txt{padding:48px 24px 64px}
@@ -653,6 +708,12 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .features,.steps,.mini-chap,.teachers--4,.teachers--2{grid-template-columns:1fr}
   .teachers--2,.teachers--4{grid-template-columns:1fr 1fr;gap:16px}
   .teacher__name{font-size:1rem}
+  .teachers--3{grid-template-columns:1fr 1fr;gap:16px}
+  .t-hero>.wrap{padding-top:24px;padding-bottom:48px}
+  .t-hero__in{grid-template-columns:1fr;gap:24px}
+  .t-hero__img{order:-1;width:72%;max-width:300px}
+  .t-body{gap:56px}
+  .t-word,.t-chap{padding:24px 20px;border-radius:20px}
   .dl-row{grid-template-columns:1fr;gap:2px}
   .chal{border-radius:16px}
   .sessions li{grid-template-columns:4.2em 1fr;gap:8px}

@@ -249,6 +249,26 @@
     else startSlider();
   }
 
+  /* ---------- 講師の写真が、次のページへつながって動く（ページの切り替え） ----------
+     トップのスライダー・講師の一覧・「ほかの講師」で押した人の写真が、講師ページの大きな写真へ移って広がる。
+     style.css の @view-transition に対応したブラウザだけ（対応していなければ、いつもどおり切り替わる）。
+     講師ページへ行くとき以外と、押した写真が画面に見えていないときは動かさない。動きを減らす設定の方にも出さない（style.css） */
+  var tPhotos = function () { return document.querySelectorAll("[data-tphoto]"); };
+  var clearT = function () { Array.prototype.forEach.call(tPhotos(), function (el) { el.style.viewTransitionName = ""; }); };
+  window.addEventListener("pageswap", function (e) {
+    if (!e.viewTransition) return;
+    clearT();
+    var to = e.activation && e.activation.entry ? e.activation.entry.url : "";
+    var m = /\/teacher-([\w-]+)\.html/.exec(to);
+    var el = m && document.querySelector('[data-tphoto="' + m[1] + '"]:not(.t-hero__img)');
+    var r = el && el.getBoundingClientRect();
+    if (!el || r.bottom < 0 || r.top > window.innerHeight) { e.viewTransition.skipTransition(); return; }
+    var hero = document.querySelector(".t-hero__img");
+    if (hero) hero.style.viewTransitionName = "none"; // 講師ページから別の講師へ行くときは、行き先の人の写真だけを動かす
+    el.style.viewTransitionName = "tphoto";
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) clearT(); }); // 戻るボタンで戻ってきたとき
+
   /* ---------- スクロールで静かに出す（トップだけ。読む所は動かさない） ----------
      1つのまとまりは1回だけ。カードの並びは左から順に（style.css の reveal-group）。最初から画面に入っているものは動かさない */
   var targets = document.querySelectorAll(".is-top .concept, .is-top .tsec__head, .is-top .tslider, .is-top .office-band, .is-top .cta-band__card");
