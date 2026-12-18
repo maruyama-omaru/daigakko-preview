@@ -272,7 +272,7 @@
   /* ---------- スクロールで静かに出す（トップだけ。読む所は動かさない） ----------
      1つのまとまりは1回だけ。カードの並びは左から順に（style.css の reveal-group）。最初から画面に入っているものは動かさない */
   var targets = document.querySelectorAll(".is-top .concept, .is-top .tsec__head, .is-top .tslider, .is-top .office-band, .is-top .cta-band__card");
-  var groups = document.querySelectorAll(".is-top .news-cards, .is-top .features, .is-top .mini-chap, .is-top .steps");
+  var groups = document.querySelectorAll(".is-top .news-cards, .is-top .features, .is-top .rm-rows, .is-top .steps");
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

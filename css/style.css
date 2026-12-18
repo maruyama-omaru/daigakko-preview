@@ -22,7 +22,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:cal
 html.is-large{font-size:112.5%}
 body{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:1rem;line-height:1.7;letter-spacing:.02em;color:var(--ink);background:#fff;
   overflow-wrap:anywhere;line-break:strict}
-h1,h2,h3,.cta-band__h,.faq-item summary,.mini-chap strong,.news-title,.eyebrow,.hero__sub,.page-head__lead,.footer-tag,
+h1,h2,h3,.cta-band__h,.faq-item summary,.rm-title,.flow__t,.news-title,.eyebrow,.hero__sub,.page-head__lead,.footer-tag,
 .chal,.chal-list li,.checks li,.keys dd,.sec-note,.sec-head p,.teacher__role,.teacher__theme,.field > label{word-break:auto-phrase}
 h1,h2,h3{line-height:1.4}
 /* 本文の行の高さ：スマホの短い行は1.7、幅のある画面の長い行（35〜40字）は1.8 */
@@ -223,20 +223,11 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .flow3 p{color:var(--ink-2)}
 
 /* ---------- 7章（トップの一覧） ---------- */
-.mini-chap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.mini-chap a{display:flex;flex-direction:column;gap:4px;height:100%;padding:24px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .2s,transform .2s var(--ease-out)}
-.mini-chap .en{font-size:1rem;color:var(--accent)}
-.mini-chap__range{font-size:.875rem;color:var(--ink-3)}
-.mini-chap strong{font-size:1rem;font-weight:900;line-height:1.4;margin-top:4px}
-.mini-chap li:last-child a{background:var(--gold-pale);border-color:var(--gold-pale)}
-.mini-chap li:last-child .en{color:var(--gold-text)}
 
 /* ---------- カリキュラム ---------- */
-.curr-intro{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start;margin-bottom:64px}
-.toc{background:var(--paper-2);border-radius:16px;padding:16px 24px}
-.toc a{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
-.toc li:last-child a{border-bottom:0}
-.toc .en{color:var(--accent);width:1.6em}
+.curr-intro{margin-bottom:40px}
+.curr-intro .muted{max-width:40ic}
+.curr-map{display:block;margin-bottom:80px}
 .chapters{border-top:1px solid var(--ink)}
 .chapter{display:grid;grid-template-columns:320px 1fr;gap:16px 48px;padding:48px 0;border-bottom:1px solid var(--line)}
 .chapter__head h2{font-size:2rem;font-weight:900;margin:8px 0 16px;font-feature-settings:"palt"}
@@ -252,6 +243,80 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .chal span{font-weight:700;color:var(--accent);font-size:.875rem}
 .chal--goal{background:var(--gold-pale)}
 .chal--goal span{color:var(--gold-text)}
+
+/* ---------- 半年間の地図（カリキュラムの表。1マス＝1回） ----------
+   PC：左に章、右に「〇か月目」を横に並べた線表。スマホ（900px以下）：上から下へ、章ごとにマスを並べる */
+.roadmap{--label:280px}
+.rm-head,.rm-row{display:grid;grid-template-columns:var(--label) 1fr;column-gap:24px}
+.rm-head{border-bottom:1px solid var(--ink);padding-bottom:8px;font-size:.875rem;font-weight:700;color:var(--ink-3)}
+.rm-head__months{display:grid;grid-template-columns:repeat(6,1fr)}
+.rm-head__months span{padding-left:8px;border-left:1px solid var(--line)}
+.rm-row{position:relative;border-bottom:1px solid var(--line)}
+.rm-label{display:grid;grid-template-columns:2em 1fr;column-gap:8px;align-items:baseline;align-content:center;padding:16px 0;min-height:72px;text-decoration:none}
+.rm-label::after{content:"";position:absolute;inset:0}
+.rm-no{font-size:1rem;color:var(--accent)}
+.rm-title{font-size:1rem;font-weight:900;line-height:1.4;transition:color .2s var(--ease-out)}
+.rm-range{grid-column:2;font-size:.875rem;color:var(--ink-3)}
+.rm-when{display:none}
+.rm-track{display:grid;grid-template-columns:repeat(24,1fr);align-items:center;
+  background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/calc(100% / 6) 100% repeat-x}
+.rm-bar{grid-row:1;grid-column:var(--s) / span var(--n);display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;padding:0 2px}
+.rm-cell{display:flex;align-items:center;justify-content:center;height:32px;border-radius:8px;background:var(--accent-pale);color:var(--accent-deep);
+  font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;transition:background-color .2s var(--ease-out)}
+.rm-cell--start{background:var(--accent);color:#fff}
+.rm-cell--exam{background:var(--gold-text);color:#fff}
+.rm-flag{grid-row:1;grid-column:var(--e);justify-self:center;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:#fff;border:1px solid var(--accent);color:var(--accent)}
+.rm-flag .ic{width:18px;height:18px;flex:none}
+.rm-flag__t,.rm-flag--goal{display:none}
+.rm-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:.875rem;color:var(--ink-2)}
+.rm-legend span{display:inline-flex;align-items:center;gap:8px}
+.rm-key{flex:none;width:16px;height:16px;border-radius:4px;background:var(--accent-pale)}
+.rm-key--start{background:var(--accent)}
+.rm-key--exam{background:var(--gold-text)}
+.rm-key-ic{flex:none;width:20px;height:20px;color:var(--accent)}
+.rm-legend .rm-legend__note{flex-basis:100%;color:var(--ink-3)}
+.sec .roadmap + .sec-note{margin-top:8px}
+
+/* ---------- お申込みの流れの図（絵＋いつ＋説明） ----------
+   PC：横に4つ、絵を点線でつなぐ。900px以下：縦に並べ、左の絵を点線でつなぐ */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
+.flow__step{position:relative;display:flex;flex-direction:column;gap:16px}
+.flow__step:not(:last-child)::before{content:"";position:absolute;top:35px;left:88px;right:-8px;border-top:2px dashed #a9d3b9}
+.flow__ic{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--accent)}
+.flow__ic .ic{width:40px;height:40px}
+.flow__no{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.flow__no .en{font-size:1rem;color:var(--accent)}
+.flow__when{font-size:.875rem;font-weight:700;color:var(--accent-deep);background:#fff;border:1px solid #a9d3b9;border-radius:999px;padding:1px 12px}
+.flow__t{font-size:1.25rem;font-weight:900;margin:8px 0}
+.flow__d{color:var(--ink-2)}
+.flow__pay{display:grid;gap:8px}
+.flow__pay div{background:#fff;border-radius:12px;padding:12px 16px}
+.flow__pay dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:700;color:var(--ink)}
+.flow__pay dt span{font-size:.875rem;font-weight:400;color:var(--ink-3)}
+.flow__pay dd{font-size:.875rem}
+
+/* ---------- キャンセル・返金の表 ---------- */
+.cancel{display:grid;gap:24px}
+.cancel > p:first-child{font-weight:700}
+.ctable{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);font-variant-numeric:tabular-nums}
+.ctable th,.ctable td{text-align:left;vertical-align:top;padding:16px 0;border-bottom:1px solid var(--line)}
+.ctable thead th{padding:8px 0;font-size:.875rem;font-weight:700;color:var(--ink-3)}
+.ctable tbody th{width:12em;padding-right:24px;font-weight:700;word-break:auto-phrase}
+.ctable td{font-weight:700;color:var(--accent-deep)}
+.ctable--s{margin:12px 0 4px}
+.ctable--s th,.ctable--s td{padding:8px 0}
+.ctable--s tbody th{width:10em;padding-right:16px}
+.cancel__ex{background:var(--gold-pale);border-radius:12px;padding:12px 16px;font-size:.875rem;color:var(--ink-2)}
+.cancel__ex strong{color:var(--ink)}
+.cnotes{display:grid;gap:8px}
+.cnotes li{position:relative;padding-left:1.25em}
+.cnotes li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+dd .cnotes{margin-top:12px;font-size:.875rem;color:var(--ink-2)}
+.cancel__contact{font-size:.875rem;color:var(--ink-2)}
+.cancel .small{margin:0}
+.cancel > p:first-child,.cnotes{max-width:40ic}
+.cancel__ex{justify-self:start;max-width:40ic}
 
 /* ---------- 講師 ---------- */
 .teachers{display:grid;gap:24px}
@@ -559,6 +624,8 @@ fieldset.field > legend{margin-bottom:8px}
 
 /* ---------- マウスで指す端末だけの動き（指で触る端末では動かさない） ---------- */
 @media (hover:hover) and (pointer:fine){
+  .rm-row:hover .rm-title{color:var(--accent)}
+  .rm-row:hover .rm-cell:not(.rm-cell--start):not(.rm-cell--exam){background:#d3e9db}
   .gnav a:hover::after{transform:scaleX(1)}
   .fs-btn:hover{border-color:var(--ink-3)}
   .btn--fill:hover{background:var(--accent-deep)}
@@ -578,8 +645,6 @@ fieldset.field > legend{margin-bottom:8px}
   .person__del:hover{border-color:var(--error);color:var(--error)}
   .entrance a:hover{background:var(--paper-2)}
   .entrance a:hover .entrance__arrow i{transform:translateX(24px);transition-duration:.3s}
-  .mini-chap a:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .toc a:hover{color:var(--accent)}
   .crumbs a:hover,.footer-nav a:hover,.footer-org__name a:hover,.footer-bottom a:hover{text-decoration:underline}
 }
 
@@ -632,6 +697,7 @@ html.is-large .gnav{display:none}
 html.is-large .menu-toggle{display:inline-flex}
 html.is-large .header-in .fs-btn{margin-left:auto}
 @media (max-width:1100px){
+  .roadmap{--label:220px}
   @keyframes hero-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
   :root{--head-h:64px}
   .gnav{display:none}
@@ -657,8 +723,7 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .cta-band__img{justify-self:center;max-width:360px}
   .flow3{grid-template-columns:1fr}
   .flow3 li+li::before{left:50%;top:-18px;transform:translateX(-50%) rotate(135deg)}
-  .mini-chap{grid-template-columns:1fr 1fr}
-  .split,.split--wide,.news-top,.curr-intro{grid-template-columns:1fr;gap:24px}
+  .split,.split--wide,.news-top{grid-template-columns:1fr;gap:24px}
   .teachers--4{grid-template-columns:1fr 1fr}
   .chapter{grid-template-columns:1fr;gap:24px}
   .chapter__head h2{font-size:1.5rem}
@@ -682,7 +747,32 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .sticky-cta.is-show{transform:none;opacity:1;visibility:visible;transition-delay:0s;pointer-events:auto}
   .is-entry .sticky-cta{display:none}
 }
+@media (max-width:900px){
+  .rm-head{display:none}
+  .rm-rows{border-top:1px solid var(--ink)}
+  .rm-row{grid-template-columns:1fr;padding:16px 0}
+  .rm-label{padding:0;min-height:0}
+  .rm-when{display:inline}
+  .rm-track{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0 calc(2em + 8px);background:none}
+  .rm-bar{display:flex;gap:4px;padding:0}
+  .rm-cell{width:28px;height:28px;border-radius:6px}
+  .rm-flag,.rm-flag--goal{display:inline-flex;gap:4px;width:auto;height:auto;border:0;border-radius:999px;padding:2px 12px 2px 8px;
+    background:var(--accent-pale);font-size:.875rem;font-weight:700;color:var(--accent-deep)}
+  .rm-flag--goal{padding-left:12px;background:var(--gold-pale);color:var(--gold-text)}
+  .rm-flag__t{display:inline}
+  .rm-flag .ic{width:16px;height:16px}
+  .rm-legend span:not(.rm-legend__note){flex-basis:auto}
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow__step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:32px}
+  .flow__step:last-child{padding-bottom:0}
+  .flow__step:not(:last-child)::before{top:64px;bottom:8px;left:27px;right:auto;border-top:0;border-left:2px dashed #a9d3b9}
+  .flow__ic{width:56px;height:56px}
+  .flow__ic .ic{width:32px;height:32px}
+  .flow__t{margin:4px 0 8px}
+}
 @media (max-width:600px){
+  .ctable tbody th{width:8em;padding-right:16px}
+  .ctable--s tbody th{width:7em}
   .tslider{--gap:16px}
   .tslide .teacher__name{font-size:1.25rem}
   .tslider__ctrl{gap:12px}
@@ -705,7 +795,7 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .eyebrow{font-size:.875rem;gap:8px}
   .eyebrow::before{width:24px}
   .hero__cta .btn{width:100%}
-  .features,.steps,.mini-chap,.teachers--4,.teachers--2{grid-template-columns:1fr}
+  .features,.steps,.teachers--4,.teachers--2{grid-template-columns:1fr}
   .teachers--2,.teachers--4{grid-template-columns:1fr 1fr;gap:16px}
   .teacher__name{font-size:1rem}
   .teachers--3{grid-template-columns:1fr 1fr;gap:16px}
