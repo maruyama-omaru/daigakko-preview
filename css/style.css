@@ -13,6 +13,8 @@
   /* 写真の形：4隅と辺の真ん中が少しへこむ形（2026-12-18 丸山さんが見本帳の4番に決定） */
   --shape-wave:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%222 2 96 96%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M95.5 50.0L95.6 66.0L95.7 70.3L96.0 73.4L96.3 76.0L96.6 78.2L96.8 80.2L97.0 82.0L96.9 83.5L96.7 84.8L96.4 86.0L95.8 86.9L95.2 87.6L94.4 88.2L93.5 88.7L92.7 89.1L91.9 89.5L91.2 90.0L90.5 90.5L90.0 91.2L89.5 91.9L89.1 92.7L88.7 93.5L88.2 94.4L87.6 95.2L86.9 95.8L86.0 96.4L84.8 96.7L83.5 96.9L82.0 97.0L80.2 96.8L78.2 96.6L76.0 96.3L73.4 96.0L70.3 95.7L66.0 95.6L50.0 95.5L34.0 95.6L29.7 95.7L26.6 96.0L24.0 96.3L21.8 96.6L19.8 96.8L18.0 97.0L16.5 96.9L15.2 96.7L14.0 96.4L13.1 95.8L12.4 95.2L11.8 94.4L11.3 93.5L10.9 92.7L10.5 91.9L10.0 91.2L9.5 90.5L8.8 90.0L8.1 89.5L7.3 89.1L6.5 88.7L5.6 88.2L4.8 87.6L4.2 86.9L3.6 86.0L3.3 84.8L3.1 83.5L3.0 82.0L3.2 80.2L3.4 78.2L3.7 76.0L4.0 73.4L4.3 70.3L4.4 66.0L4.5 50.0L4.4 34.0L4.3 29.7L4.0 26.6L3.7 24.0L3.4 21.8L3.2 19.8L3.0 18.0L3.1 16.5L3.3 15.2L3.6 14.0L4.2 13.1L4.8 12.4L5.6 11.8L6.5 11.3L7.3 10.9L8.1 10.5L8.8 10.0L9.5 9.5L10.0 8.8L10.5 8.1L10.9 7.3L11.3 6.5L11.8 5.6L12.4 4.8L13.1 4.2L14.0 3.6L15.2 3.3L16.5 3.1L18.0 3.0L19.8 3.2L21.8 3.4L24.0 3.7L26.6 4.0L29.7 4.3L34.0 4.4L50.0 4.5L66.0 4.4L70.3 4.3L73.4 4.0L76.0 3.7L78.2 3.4L80.2 3.2L82.0 3.0L83.5 3.1L84.8 3.3L86.0 3.6L86.9 4.2L87.6 4.8L88.2 5.6L88.7 6.5L89.1 7.3L89.5 8.1L90.0 8.8L90.5 9.5L91.2 10.0L91.9 10.5L92.7 10.9L93.5 11.3L94.4 11.8L95.2 12.4L95.8 13.1L96.4 14.0L96.7 15.2L96.9 16.5L97.0 18.0L96.8 19.8L96.6 21.8L96.3 24.0L96.0 26.6L95.7 29.7L95.6 34.0Z%22/%3E%3C/svg%3E");
   --wrap:1160px;
+  /* 動きの曲線（全体でこの2つだけを使う）：出入り・ホバー＝ease-out、画面の中を動く・写真を開く＝ease-in-out */
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -65,7 +67,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .gnav{margin-left:auto}
 .gnav ul{display:flex;gap:16px;font-weight:700;font-size:1rem}
 .gnav a{display:flex;align-items:center;min-height:44px;text-decoration:none;position:relative;white-space:nowrap}
-.gnav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.gnav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
 .gnav a[aria-current]::after{transform:scaleX(1)}
 .gnav a[aria-current]{color:var(--accent)}
 .fs-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 1em;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:1rem;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -76,7 +78,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .fs-icon{font-size:1rem;line-height:1}
 .menu-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;min-width:56px;padding:0;margin-right:-8px;background:none;border:0;cursor:pointer;font-size:.875rem;font-weight:700;line-height:1}
 .menu-bars{display:flex;flex-direction:column;gap:5px;width:22px}
-.menu-bars i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.menu-bars i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease-in-out),opacity .2s var(--ease-out)}
 .menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(2){opacity:0}
 .menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -88,8 +90,8 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .drawer .fs-btn{align-self:flex-start}
 
 /* ---------- ボタン・リンク ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.75em;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
-.btn:active{transform:scale(.98)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.75em;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
 .btn--fill{background:var(--accent);color:#fff}
 .btn--line{border-color:var(--ink);background:#fff;color:var(--ink)}
 .btn--white{background:#fff;color:var(--accent-deep)}
@@ -98,7 +100,13 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .header-cta{min-height:44px;padding:0 1.25em}
 .more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:48px;color:var(--ink)}
-.more span{color:var(--accent);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.more{gap:12px}
+/* 丸の中の矢印：マウスで指すと丸が緑に塗られ、矢印が右へ抜けて左から戻る（プラム・And One と同じ考え方） */
+.arrow-c{position:relative;flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:.875rem;overflow:hidden;transition:background-color .25s ease,color .25s ease}
+.arrow-c i,.entrance__arrow i{position:relative;display:block;font-style:normal;transition:transform .2s var(--ease-out)}
+.arrow-c i::before,.entrance__arrow i::before{content:"→";position:absolute;top:0;left:-28px}
+.entrance__arrow i::before{left:-24px}
+.more:active .arrow-c{background:var(--accent);color:#fff}
 
 /* ---------- 見出し・本文の部品 ---------- */
 .label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;font-weight:700;font-size:.875rem;color:var(--ink-2);margin-bottom:16px}
@@ -147,6 +155,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .eyebrow::before{content:"";width:40px;height:1px;background:var(--gold);flex:none}
 .hero h1{font-size:4rem;font-weight:900;line-height:1.2;letter-spacing:0;margin:16px 0 24px;font-feature-settings:"palt"}
 .hero h1 em{font-style:normal;color:var(--accent)}
+.hero__ln,.hero__ln > span{display:block}
 .hero__sub{font-weight:700;font-size:1.25rem;line-height:1.4}
 .hero__tags{display:flex;gap:8px;margin:24px 0 32px;font-weight:700;color:var(--ink-2)}
 .hero__tags li[aria-hidden]{color:var(--gold-text)}
@@ -164,7 +173,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .entrance li+li a{border-left:1px solid var(--line)}
 .entrance .en{font-size:1.25rem}
 .entrance__ja{font-size:1rem;color:var(--ink-2)}
-.entrance__arrow{position:absolute;right:16px;bottom:24px;color:var(--accent);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.entrance__arrow{position:absolute;right:16px;bottom:24px;color:var(--accent);overflow:hidden;padding:0 2px}
 
 /* ---------- お知らせ ---------- */
 .news-top{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
@@ -187,11 +196,12 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .news-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .news-card{position:relative}
 .news-card__thumb{aspect-ratio:4/3;display:grid;place-items:center;background:var(--accent-pale)}
-.news-card__thumb img{width:100%;height:100%;object-fit:cover}
+.news-card__thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
 .news-card__thumb:has(.news-card__ph){background-image:radial-gradient(rgba(29,122,69,.22) 1.2px,transparent 1.4px);background-size:14px 14px}
 .news-card__ph{color:var(--accent);font-weight:900;font-size:1.25rem;letter-spacing:.1em}
 .news-card__txt{margin-top:16px}
 .news-card .news-title{margin:8px 0 0}
+.news-card .news-title a,.news-item--link .news-title a,.tslide .teacher__name a,.teacher--link .teacher__name a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease-out),color .2s ease}
 .news-card .news-title a{color:inherit;text-decoration:none}
 .news-card .news-title a::after{content:"";position:absolute;inset:0}
 
@@ -214,7 +224,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 
 /* ---------- 7章（トップの一覧） ---------- */
 .mini-chap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.mini-chap a{display:flex;flex-direction:column;gap:4px;height:100%;padding:24px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .2s,transform .2s cubic-bezier(.23,1,.32,1)}
+.mini-chap a{display:flex;flex-direction:column;gap:4px;height:100%;padding:24px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .2s,transform .2s var(--ease-out)}
 .mini-chap .en{font-size:1rem;color:var(--accent)}
 .mini-chap__range{font-size:.875rem;color:var(--ink-3)}
 .mini-chap strong{font-size:1rem;font-weight:900;line-height:1.4;margin-top:4px}
@@ -257,6 +267,38 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .teacher--link{position:relative}
 .teacher--link .teacher__name a{color:inherit;text-decoration:none}
 .teacher--link .teacher__name a::after{content:"";position:absolute;inset:0;border-radius:16px}
+
+/* トップの講師：指で横に送るスライダー（自動では動かない）。
+   真ん中に近い人ほど大きく、写真が濃くなる（main.js がスクロールに合わせて付ける）。横の人を押すと真ん中へ */
+.tsec__head{align-items:end}
+.tsec__head .h2{margin-bottom:0}
+.tsec__head .muted{margin:0}
+.tslider{--card:clamp(232px,64vw,320px);--gap:24px;margin-top:16px}
+.tslider__track{position:relative;display:flex;gap:var(--gap);margin:0;padding:24px 0 40px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tslider__track::-webkit-scrollbar{display:none}
+.tslider__track::before,.tslider__track::after{content:"";flex:0 0 calc((100% - var(--card)) / 2 - var(--gap))}
+.tslide{flex:0 0 var(--card);scroll-snap-align:center;scroll-snap-stop:always;transform-origin:50% 45%}
+.tslide__in{position:relative;height:100%;background:#fff;border-radius:24px;padding:16px 16px 24px;transition:transform .3s var(--ease-out)}
+.tslide__in::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 12px 28px rgba(20,96,58,.14);opacity:0;transition:opacity .4s var(--ease-out);pointer-events:none}
+.tslide.is-active .tslide__in::after{opacity:1}
+.tslide__img{position:relative;margin-bottom:16px}
+.tslide__img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s var(--ease-out)}
+.tslide__img--none{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:.875rem;font-weight:700;background:repeating-linear-gradient(45deg,var(--paper-2) 0 12px,#eeeef1 12px 24px)}
+.tslide__img .photo-note{right:10%;bottom:8%}
+.tslide .teacher__name a{color:inherit;text-decoration:none}
+.tslide .teacher__name a::after{content:"";position:absolute;inset:0;border-radius:24px}
+.tslide__go{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;color:var(--accent);opacity:0;transform:translateY(4px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.tslide__go span{transition:transform .3s var(--ease-out)}
+.tslide.is-active .tslide__go,.tslider:not(.is-ready) .tslide__go{opacity:1;transform:none}
+.tslider__ctrl{display:none;align-items:center;gap:16px}
+.tslider.is-ready .tslider__ctrl{display:flex}
+.tslider__count{display:flex;align-items:baseline;gap:8px;margin:0 auto 0 0;font-size:1.25rem;line-height:1;overflow:hidden;padding:4px 0}
+.tslider__now{display:inline-block;color:var(--accent);min-width:1.4em}
+.tslider__all{color:var(--ink-3);font-size:.875rem}
+.tslider__btn{display:grid;place-items:center;width:48px;height:48px;padding:0;touch-action:manipulation;border-radius:50%;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:1rem;cursor:pointer;transition:background-color .2s ease,color .2s ease,opacity .2s ease,transform .16s var(--ease-out)}
+.tslider__btn:active{transform:scale(.97)}
+.tslider__btn[aria-disabled="true"]{opacity:.35;cursor:default}
+.tslider__btn[aria-disabled="true"]:active{transform:none}
 .chapter__teacher{margin-top:8px;font-weight:700}
 
 /* ---------- 修了・手順 ---------- */
@@ -306,7 +348,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .cta-band__h{font-size:2rem;font-weight:900;line-height:1.4;margin-bottom:8px;font-feature-settings:"palt"}
 .cta-band__btns{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:24px}
 .cta-band__sub{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-weight:700;text-underline-offset:4px}
-.cta-band__sub span{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.cta-band__sub span{transition:transform .2s var(--ease-out)}
 
 /* ---------- 下層ページの見出し ---------- */
 .page-head{background:var(--paper-2);border-bottom:1px solid var(--line)}
@@ -329,10 +371,10 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .faq-item:first-of-type{border-top:1px solid var(--ink)}
 .faq-item summary{position:relative;padding:24px 48px 24px 40px;font-weight:700}
 .faq-item summary::before{content:"Q";position:absolute;left:4px;top:21px;font-family:"Roboto",sans-serif;font-style:italic;font-weight:800;font-size:1.25rem;color:var(--accent)}
-.faq-item summary::after{content:"";position:absolute;right:16px;top:32px;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(0) rotate(45deg);transition:transform .22s cubic-bezier(.23,1,.32,1)}
+.faq-item summary::after{content:"";position:absolute;right:16px;top:32px;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(0) rotate(45deg);transition:transform .22s var(--ease-out)}
 .faq-item[open] summary::after{transform:translateY(4px) rotate(-135deg)}
 .faq-body{overflow:hidden}
-.faq-item.is-anim .faq-body{transition:height .22s cubic-bezier(.23,1,.32,1)}
+.faq-item.is-anim .faq-body{transition:height .22s var(--ease-out)}
 .faq-body p{padding:0 0 24px 40px;color:var(--ink-2);max-width:calc(40ic + 40px)}
 .ask-box{margin-top:48px;background:var(--accent-pale);border-radius:16px;padding:32px}
 .ask-box h2{font-size:1.25rem;font-weight:900;margin-bottom:4px}
@@ -448,7 +490,7 @@ fieldset.field > legend{margin-bottom:8px}
    星の印がくるくる形を変える → 言葉が1文字ずつ出る → 校名 → 消える（約3秒）。
    main.js が動かなかったときも、8秒たてば必ず消える（op-failsafe） */
 .opening{display:none}
-.is-opening .opening{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;background:#fff;cursor:pointer;transition:opacity .6s cubic-bezier(.23,1,.32,1),visibility 0s linear .6s;animation:op-failsafe .01s linear 8s forwards!important}
+.is-opening .opening{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;background:#fff;cursor:pointer;transition:opacity .6s var(--ease-out),visibility 0s linear .6s;animation:op-failsafe .01s linear 8s forwards!important}
 .is-opening .opening.is-out{opacity:0;visibility:hidden}
 @keyframes op-failsafe{to{opacity:0;visibility:hidden}}
 .op-lock body{overflow:hidden}
@@ -462,19 +504,56 @@ fieldset.field > legend{margin-bottom:8px}
 .opening.is-kw .opening__kw{display:block}
 .opening__line{display:block}
 .opening__kw em{font-style:normal;color:var(--accent)}
-.opening__kw .ch{display:inline-block;opacity:0;transform:translateY(8px);animation:op-ch .5s cubic-bezier(.23,1,.32,1) forwards}
+.opening__kw .ch{display:inline-block;opacity:0;transform:translateY(8px);animation:op-ch .5s var(--ease-out) forwards}
 @keyframes op-ch{to{opacity:1;transform:none}}
-.opening__brand{font-size:.875rem;font-weight:900;opacity:0;transition:opacity .6s}
+.opening__brand{font-size:.875rem;font-weight:900;opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
 .opening__brand em{font-style:normal;color:var(--accent)}
 .opening__brand small{font-weight:400;color:var(--ink-3)}
-.opening.is-brand .opening__brand{opacity:1}
+.opening.is-brand .opening__brand{opacity:1;transform:none}
+
+/* オープニングが消えるのに合わせて、トップの冒頭を順に出す（オープニングが流れたときだけ。main.js が hero-enter を付ける）
+   写真は横から開き（スマホは上から）、見出しは1行ずつ下からせり上がる。オープニングの言葉が、そのまま見出しに着地するつながり */
+.hero-enter .hero__photo{animation:hero-wipe 1.1s var(--ease-in-out) .1s both}
+.hero-enter .hero__photo img{animation:hero-zoom 1.6s var(--ease-out) .1s both}
+.hero-enter .hero__ln{overflow:hidden}
+.hero-enter .hero__ln > span{animation:hero-line .9s var(--ease-out) .28s both}
+.hero-enter .hero__ln + .hero__ln > span{animation-delay:.37s}
+.hero-enter .eyebrow,.hero-enter .hero__sub,.hero-enter .hero__tags,.hero-enter .hero__cta{animation:hero-up .7s var(--ease-out) .2s both}
+.hero-enter .hero__sub{animation-delay:.52s}
+.hero-enter .hero__tags{animation-delay:.6s}
+.hero-enter .hero__cta{animation-delay:.68s}
+.hero-enter .seal{animation:hero-seal .7s var(--ease-out) .8s both}
+@keyframes hero-wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes hero-zoom{from{transform:scale(1.08)}}
+@keyframes hero-line{from{transform:translateY(105%)}}
+@keyframes hero-up{from{opacity:0;transform:translateY(16px)}}
+@keyframes hero-seal{from{opacity:0;transform:scale(.9)}}
+
+/* スマホのメニュー：開いたとき、項目を上から順に出す（@starting-style。対応していない端末ではすぐ出る） */
+.drawer{transition:opacity .25s var(--ease-out)}
+.drawer-list li,.drawer nav > :not(ul){transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+@starting-style{
+  .drawer{opacity:0}
+  .drawer-list li,.drawer nav > :not(ul){opacity:0;transform:translateY(8px)}
+}
+.drawer-list li:nth-child(2){transition-delay:30ms}.drawer-list li:nth-child(3){transition-delay:55ms}
+.drawer-list li:nth-child(4){transition-delay:75ms}.drawer-list li:nth-child(5){transition-delay:95ms}
+.drawer-list li:nth-child(6){transition-delay:110ms}.drawer-list li:nth-child(7){transition-delay:125ms}
+.drawer-list li:nth-child(8){transition-delay:135ms}.drawer-list li:nth-child(n+9),.drawer nav > :not(ul){transition-delay:145ms}
 
 /* スマホの申込みボタン */
 .sticky-cta{display:none}
 
 /* スクロールで静かに出す */
-.reveal{opacity:0;transform:translateY(8px);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1)}
-.reveal.is-in{opacity:1;transform:none}
+.reveal,.reveal-group > *{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.is-in,.reveal-group.is-in > *{opacity:1;transform:none}
+/* まとまり（カードの並び）は、左から順に少しずつ遅らせて出す（後ろほど間を詰める） */
+.reveal-group.is-in > :nth-child(2){transition-delay:50ms}
+.reveal-group.is-in > :nth-child(3){transition-delay:90ms}
+.reveal-group.is-in > :nth-child(4){transition-delay:120ms}
+.reveal-group.is-in > :nth-child(5){transition-delay:150ms}
+.reveal-group.is-in > :nth-child(6){transition-delay:170ms}
+.reveal-group.is-in > :nth-child(n+7){transition-delay:190ms}
 
 /* ---------- マウスで指す端末だけの動き（指で触る端末では動かさない） ---------- */
 @media (hover:hover) and (pointer:fine){
@@ -483,12 +562,17 @@ fieldset.field > legend{margin-bottom:8px}
   .btn--fill:hover{background:var(--accent-deep)}
   .btn--line:hover{background:var(--ink);color:#fff}
   .btn--white:hover{background:var(--gold-pale)}
-  .more:hover span{transform:translateX(4px)}
+  .more:hover .arrow-c{background:var(--accent);color:#fff}
+  .more:hover .arrow-c i{transform:translateX(28px);transition-duration:.3s}
+  .tslider__btn:not([aria-disabled="true"]):hover{background:var(--accent);color:#fff}
+  .news-card:hover .news-card__thumb img,.tslide.is-active:hover .tslide__img img{transform:scale(1.04)}
+  .tslide:not(.is-active):hover .tslide__in{transform:translateY(-4px)}
+  .tslide.is-active:hover .tslide__go span{transform:translateX(4px)}
   .cta-band__sub:hover span{transform:translateX(4px)}
-  .news-item--link:hover .news-title a,.news-card:hover .news-title a,.teacher--link:hover .teacher__name a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .news-item--link:hover .news-title a,.news-card:hover .news-title a,.teacher--link:hover .teacher__name a,.tslide.is-active:hover .teacher__name a{color:var(--accent);background-size:100% 1px}
   .person__del:hover{border-color:var(--error);color:var(--error)}
   .entrance a:hover{background:var(--paper-2)}
-  .entrance a:hover .entrance__arrow{transform:translateX(4px)}
+  .entrance a:hover .entrance__arrow i{transform:translateX(24px);transition-duration:.3s}
   .mini-chap a:hover{border-color:var(--accent);transform:translateY(-2px)}
   .toc a:hover{color:var(--accent)}
   .crumbs a:hover,.footer-nav a:hover,.footer-org__name a:hover,.footer-bottom a:hover{text-decoration:underline}
@@ -500,6 +584,7 @@ html.is-large .gnav{display:none}
 html.is-large .menu-toggle{display:inline-flex}
 html.is-large .header-in .fs-btn{margin-left:auto}
 @media (max-width:1100px){
+  @keyframes hero-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
   :root{--head-h:64px}
   .gnav{display:none}
   .header-in .fs-btn{display:none}
@@ -540,11 +625,14 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .footer-in{grid-template-columns:1fr 1fr}
   .footer-brand{grid-column:1/-1}
   /* 隠れているあいだは Tab でも止まらないように visibility も切り替える */
-  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;min-height:56px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .3s;pointer-events:none}
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;min-height:56px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .3s var(--ease-out),opacity .3s,visibility 0s .3s;pointer-events:none}
   .sticky-cta.is-show{transform:none;opacity:1;visibility:visible;transition-delay:0s;pointer-events:auto}
   .is-entry .sticky-cta{display:none}
 }
 @media (max-width:600px){
+  .tslider{--gap:16px}
+  .tslide .teacher__name{font-size:1.25rem}
+  .tslider__ctrl{gap:12px}
   .sp-hide{display:none}
   .sp-only{display:inline}
   .br-pc{display:none}
@@ -611,8 +699,9 @@ html.is-large .header-in .fs-btn{margin-left:auto}
 /* 動きを減らす設定の方には、位置の動きをなくし、色と透明度の変化だけを残す */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color,box-shadow!important}
-  .reveal{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color,box-shadow,visibility!important}
+  .sticky-cta{transform:none}
+  .reveal,.reveal-group > *{opacity:1;transform:none}
 }
 @media print{
   .site-header,.sticky-cta,.cta-band,.drawer{display:none!important}

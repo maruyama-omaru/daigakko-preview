@@ -27,6 +27,9 @@
       opTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
       opening.classList.add("is-out");
       try { sessionStorage.setItem("dg-opening", "1"); } catch (e) {}
+      // 消えるのに合わせて、トップの冒頭（写真・見出し）を順に出す。終わったら印を外す
+      root.classList.add("hero-enter");
+      setTimeout(function () { root.classList.remove("hero-enter"); }, 2400);
       setTimeout(function () { root.classList.remove("is-opening", "op-lock"); }, 650);
     };
     var startOpening = function () {
@@ -152,19 +155,110 @@
     });
   });
 
-  /* ---------- スクロールで静かに出す（トップのコンセプトと特長だけ。読む所は動かさない） ---------- */
-  var targets = document.querySelectorAll(".is-top .concept, .is-top .features");
+  /* ---------- 講師のスライダー（トップ）：指で横に送る。自動では動かない ----------
+     真ん中に近い人ほど大きく・濃く（指の動きにそのままついてくる）。横の人を押すと真ん中へ来て、真ん中の人を押すと講師ページへ。
+     キーボードで講師に移る・左右の矢印キーでも、その人が真ん中に来る。前後のボタンと「01 / 04」もある。
+     キーボードで動かしたときは、すっと動かさずにその場で切り替える。
+     横の人は写真だけを薄くする（文字は読める濃さのまま）。
+     動きを減らす設定の方には、大きさは変えず濃さだけで真ん中を示す */
+  var tsl = document.querySelector("[data-tslider]");
+  if (tsl) {
+    var track = tsl.querySelector(".tslider__track");
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".tslide"));
+    var tPrev = tsl.querySelector("[data-tslider-prev]"), tNext = tsl.querySelector("[data-tslider-next]");
+    var tNow = tsl.querySelector("[data-tslider-now]");
+    var tImgs = slides.map(function (s) { return s.querySelector(".tslide__img"); });
+    var tCur = -1, tGoal = -1, tRaf = 0, MIN = 0.86, mids = [], unit = 1, half = 0;
+    // 位置は最初と画面の幅が変わったときだけ測る（動いている間は書くだけにして軽くする）
+    var measure = function () {
+      mids = slides.map(function (el) { return el.offsetLeft + el.offsetWidth / 2; });
+      unit = slides.length > 1 ? mids[1] - mids[0] : 1;
+      half = track.clientWidth / 2;
+    };
+    var setActive = function (i) {
+      var dir = i > tCur ? 1 : -1, first = tCur === -1;
+      tCur = i;
+      slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
+      tPrev.setAttribute("aria-disabled", i === 0 ? "true" : "false");
+      tNext.setAttribute("aria-disabled", i === slides.length - 1 ? "true" : "false");
+      tNow.textContent = (i < 9 ? "0" : "") + (i + 1);
+      // 数字は、進むときは下から・戻るときは上から入れ替わる
+      if (!first && !reduceMotion && tNow.animate) {
+        tNow.animate([{ transform: "translateY(" + dir * 70 + "%)", opacity: 0 }, { transform: "none", opacity: 1 }],
+          { duration: 300, easing: "cubic-bezier(.23,1,.32,1)" });
+      }
+    };
+    var paint = function () {
+      tRaf = 0;
+      var c = track.scrollLeft + half, best = 0, bestD = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(mids[i] - c) / unit, p = Math.max(0, 1 - d);
+        if (!reduceMotion) s.style.transform = "scale(" + (MIN + (1 - MIN) * p).toFixed(4) + ")";
+        if (tImgs[i]) tImgs[i].style.opacity = (0.5 + 0.5 * p).toFixed(3);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (best === tGoal) tGoal = -1;
+      if (best !== tCur) setActive(best);
+    };
+    var schedule = function () { if (!tRaf) tRaf = requestAnimationFrame(paint); };
+    // instant＝キーボードから（すっと動かさない）
+    var goTo = function (i, instant) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      tGoal = i;
+      track.scrollTo({ left: mids[i] - half, behavior: (reduceMotion || instant) ? "auto" : "smooth" });
+    };
+    // 動いている途中でボタンを続けて押しても、押した数だけ進む（行き先から数える）
+    var base = function () { return tGoal < 0 ? tCur : tGoal; };
+    track.addEventListener("scroll", schedule, { passive: true });
+    track.addEventListener("pointerdown", function () { tGoal = -1; }, { passive: true });
+    track.addEventListener("wheel", function () { tGoal = -1; }, { passive: true });
+    window.addEventListener("resize", function () { measure(); schedule(); });
+    tPrev.addEventListener("click", function () { goTo(base() - 1); });
+    tNext.addEventListener("click", function () { goTo(base() + 1); });
+    // 横の人を押したら、講師ページへは飛ばずに真ん中へ（キーボードの Enter はそのまま飛ぶ）
+    track.addEventListener("click", function (e) {
+      var s = e.target.closest(".tslide"); if (!s) return;
+      var i = slides.indexOf(s);
+      if (i !== tCur && e.detail !== 0) { e.preventDefault(); goTo(i); }
+    });
+    track.addEventListener("focusin", function (e) {
+      var s = e.target.closest(".tslide");
+      if (s && slides.indexOf(s) !== tCur) goTo(slides.indexOf(s), e.target.matches(":focus-visible"));
+    });
+    track.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var i = base() + (e.key === "ArrowRight" ? 1 : -1);
+      if (i < 0 || i >= slides.length) return;
+      e.preventDefault();
+      slides[i].querySelector("a").focus({ preventScroll: true });
+      goTo(i, true);
+    });
+    tsl.classList.add("is-ready");
+    measure();
+    // 広い画面では左右に人が見えるので、真ん中あたりの人から始める（左側が空かないように）。スマホは1人目から
+    if (window.matchMedia("(min-width: 901px)").matches && slides.length > 2) {
+      track.scrollLeft = mids[Math.floor((slides.length - 1) / 2)] - half;
+    }
+    paint();
+  }
+
+  /* ---------- スクロールで静かに出す（トップだけ。読む所は動かさない） ----------
+     1つのまとまりは1回だけ。カードの並びは左から順に（style.css の reveal-group）。最初から画面に入っているものは動かさない */
+  var targets = document.querySelectorAll(".is-top .concept, .is-top .tsec__head, .is-top .tslider, .is-top .office-band, .is-top .cta-band__card");
+  var groups = document.querySelectorAll(".is-top .news-cards, .is-top .features, .is-top .mini-chap, .is-top .steps");
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -8% 0px" });
-    targets.forEach(function (t) {
+    var watch = function (t, cls) {
       // 最初から画面に入っているものは、そのまま見せる（読み込み直後にちらつかないように）
       if (t.getBoundingClientRect().top < window.innerHeight) return;
-      t.classList.add("reveal"); io.observe(t);
-    });
+      t.classList.add(cls); io.observe(t);
+    };
+    targets.forEach(function (t) { watch(t, "reveal"); });
+    groups.forEach(function (t) { watch(t, "reveal-group"); });
   }
 
   /* ---------- 申込みフォーム ---------- */
