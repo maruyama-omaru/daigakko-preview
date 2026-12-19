@@ -185,6 +185,8 @@ html.menu-open .sticky-cta{opacity:0;visibility:hidden;pointer-events:none}
 .entrance .en{font-size:1.25rem}
 .entrance__ja{font-size:1rem;color:var(--ink-2)}
 .entrance__arrow{position:absolute;right:16px;bottom:24px;color:var(--accent);overflow:hidden;padding:0 2px}
+/* 「ページが見つかりません」（404.html）の下のボタン */
+.nf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px}
 
 /* ---------- お知らせ ---------- */
 .news-top{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
