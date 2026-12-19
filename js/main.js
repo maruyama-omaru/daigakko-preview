@@ -103,17 +103,25 @@
   /* ---------- スマホのメニュー ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var drawer = document.getElementById("drawer");
+  /* 開いている間は、画面の下まで覆い（style.css）、後ろのページを止め、Tab がメニューの外（本文・フッター・下の申込みボタン）へ
+     抜けないように、ヘッダーのほかを inert にする（2026-12-19） */
+  var siteHeader = document.querySelector(".site-header");
+  var behind = Array.prototype.filter.call(document.body.children, function (el) {
+    return el !== siteHeader && el.tagName !== "SCRIPT" && el.tagName !== "STYLE";
+  });
   var setMenu = function (open) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.querySelector(".menu-text").textContent = open ? "閉じる" : "メニュー";
     drawer.hidden = !open;
+    root.classList.toggle("menu-open", open);
+    behind.forEach(function (el) { el.inert = open; });
   };
   toggle.addEventListener("click", function () { setMenu(drawer.hidden); });
   drawer.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !drawer.hidden) { setMenu(false); toggle.focus(); }
   });
-  window.matchMedia("(min-width: 1101px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  window.matchMedia("(min-width: 1240px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
 
   /* ---------- 文字の大きさ（大・標準）。見る人のブラウザだけに覚える ---------- */
   var fsBtns = document.querySelectorAll("[data-fs-toggle]");

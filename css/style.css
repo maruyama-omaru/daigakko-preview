@@ -87,12 +87,18 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(2){opacity:0}
 .menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.drawer{border-top:1px solid var(--line);background:#fff;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain}
+/* ヘッダーの真下に重ねて出す（ページの流れから外す。流れの中に置くと、開け閉めのたびにページの位置がずれるため） */
+.drawer{position:absolute;top:100%;left:0;right:0;border-top:1px solid var(--line);background:#fff;overflow:auto;overscroll-behavior:contain;height:calc(100vh - var(--head-h));height:calc(100dvh - var(--head-h))}
+/* メニューを開いている間：画面の下まで覆い（上の height）、後ろのページは止め、下の申込みボタンは隠す（メニューの中にある）。2026-12-19 */
+html.menu-open{overflow:hidden}  /* body には付けない（付けると上のヘッダーが画面に貼りつかなくなる） */
+html.menu-open .sticky-cta{opacity:0;visibility:hidden;pointer-events:none}
 .drawer nav{padding-top:8px;padding-bottom:24px;display:flex;flex-direction:column;gap:16px}
 .drawer-list a{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
 .drawer-list a::after{content:"→";color:var(--accent)}
 .drawer-list a[aria-current]{color:var(--accent)}
 .drawer .fs-btn{align-self:flex-start}
+/* タブレットなど幅のある画面では、メニューの列を読みやすい幅に（真ん中に置く） */
+@media (min-width:601px){.drawer nav{max-width:640px;margin:0 auto}}
 
 /* ---------- ボタン・リンク ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.75em;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
@@ -598,6 +604,10 @@ fieldset.field > legend{margin-bottom:8px}
 .footer-org__name{font-weight:700;font-size:1rem;color:#fff;margin:4px 0 8px}
 .footer-org__name a{text-decoration:none}
 .footer-org a[href^="tel"]{text-decoration:none}
+.footer-org__contact{margin-top:8px}
+.footer-org__contact a{text-decoration:none}
+.nojs-box{background:var(--gold-pale);border-radius:16px;padding:24px;margin-bottom:32px}
+.nojs-box p+p{margin-top:8px}
 .footer-bottom{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:64px;padding-top:24px;font-size:.875rem;color:#c8c2c4}
 /* 区切り線は中身の左右の端に合わせる（.wrap の内側の余白まで引かない） */
 .footer-bottom::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:rgba(255,255,255,.18)}
@@ -699,7 +709,7 @@ fieldset.field > legend{margin-bottom:8px}
   .person__del:hover{border-color:var(--error);color:var(--error)}
   .entrance a:hover{background:var(--paper-2)}
   .entrance a:hover .entrance__arrow i{transform:translateX(24px);transition-duration:.3s}
-  .crumbs a:hover,.footer-nav a:hover,.footer-org__name a:hover,.footer-bottom a:hover{text-decoration:underline}
+  .crumbs a:hover,.footer-nav a:hover,.footer-org__name a:hover,.footer-org__contact a:hover,.footer-bottom a:hover{text-decoration:underline}
 }
 
 /* ---------- 講師1人ずつのページ（teacher-t1.html など） ---------- */
@@ -787,6 +797,13 @@ fieldset.field > legend{margin-bottom:8px}
 html.is-large .gnav{display:none}
 html.is-large .menu-toggle{display:inline-flex}
 html.is-large .header-in .fs-btn{margin-left:auto}
+/* ヘッダーのメニューは7つ（2026-12-19「事業所・法人の方へ」を足した）。横に並べるのは 1240px 以上にし、
+   それより狭い幅はメニューのボタンにまとめる（詰まって校名やボタンにくっつかないように） */
+@media (max-width:1239px){
+  .gnav{display:none}
+  .menu-toggle{display:inline-flex}
+  .header-cta{margin-left:auto}
+}
 @media (max-width:1100px){
   .roadmap{--label:220px}
   @keyframes hero-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
