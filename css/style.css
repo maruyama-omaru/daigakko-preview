@@ -69,8 +69,14 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .brand{font-weight:900;font-size:1.375rem;text-decoration:none;letter-spacing:.02em;line-height:1.2;font-feature-settings:"palt";white-space:nowrap}
 .brand em{font-style:normal;color:var(--accent)}
 .brand small{display:inline;font-size:.875rem;font-weight:400;color:var(--ink-3);margin-left:2px}
+/* ヘッダーの左上：校章＋校名＋英語名（2026-12-19）。狭い画面では、外まわりの英語を省いた小さい版の校章にする */
+.brand--head{display:flex;align-items:center;gap:10px;font-size:1.25rem}
+.brand__mark{flex:none;display:block;width:48px;height:48px}
+.brand__mark--s{display:none;width:32px;height:32px}
+.brand__ja,.brand__en{display:block}
+.brand__en{margin-top:4px;font-size:.75rem;font-weight:400;line-height:1.2;letter-spacing:.02em;color:var(--ink-3)}
 .gnav{margin-left:auto}
-.gnav ul{display:flex;gap:16px;font-weight:700;font-size:1rem}
+.gnav ul{display:flex;gap:16px;font-weight:700;font-size:1rem;font-feature-settings:"palt"}
 .gnav a{display:flex;align-items:center;min-height:44px;text-decoration:none;position:relative;white-space:nowrap}
 .gnav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
 .gnav a[aria-current]::after{transform:scaleX(1)}
@@ -109,7 +115,7 @@ html.menu-open .sticky-cta{opacity:0;visibility:hidden;pointer-events:none}
 .btn--lg{min-height:56px;padding:0 2.25em}
 .btn--block{display:flex;width:100%}
 .btn[disabled]{opacity:.6;cursor:wait}
-.header-cta{min-height:44px;padding:0 1.25em}
+.header-cta{min-height:44px;padding:0 1em}
 .more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:48px;color:var(--ink)}
 .more{gap:12px}
 /* 丸の中の矢印：マウスで指すと丸が緑に塗られ、矢印が右へ抜けて左から戻る */
@@ -412,6 +418,7 @@ dd .cnotes{margin-top:12px;font-size:.875rem;color:var(--ink-2)}
 .access__name strong{display:block;font-size:1.25rem;font-weight:900;line-height:1.4;margin-bottom:4px}
 .access__pin{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff}
 .access__pin .ic{width:28px;height:28px}
+.access__floor{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--accent-pale);word-break:auto-phrase}
 .access__lead{margin-top:24px;font-weight:700;word-break:auto-phrase}
 .access__btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .access__btns .btn{width:100%;white-space:normal;text-align:center}
@@ -799,6 +806,7 @@ fieldset.field > legend{margin-bottom:8px}
 html.is-large .gnav{display:none}
 html.is-large .menu-toggle{display:inline-flex}
 html.is-large .header-in .fs-btn{margin-left:auto}
+html.is-large .header-in .brand{margin-right:auto}  /* メニューが隠れても、ボタンを右に寄せたままにする */
 /* ヘッダーのメニューは7つ（2026-12-19「事業所・法人の方へ」を足した）。横に並べるのは 1240px 以上にし、
    それより狭い幅はメニューのボタンにまとめる（詰まって校名やボタンにくっつかないように） */
 @media (max-width:1239px){
@@ -815,6 +823,9 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .menu-toggle{display:inline-flex}
   .header-cta{margin-left:auto;padding:0 1em}
   .brand{font-size:1.125rem}
+  .brand--head{gap:8px}
+  .brand__mark--l{display:none}
+  .brand__mark--s{display:block}
   .h2,.concept h2{font-size:2rem}
   .label .en{font-size:1.5rem}
   .page-head h1{font-size:2.5rem}
@@ -919,6 +930,7 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .wrap{padding-left:16px;padding-right:16px}
   .header-in{gap:8px}
   .brand{font-size:1.0625rem}
+  .brand__en{display:none}
   .brand small{display:block;margin:4px 0 0;font-size:.875rem;line-height:1}
   .header-cta{min-height:44px;padding:0 1em}
   .label .en{font-size:1.25rem}
@@ -967,11 +979,20 @@ html.is-large .header-in .fs-btn{margin-left:auto}
   .ask-box{padding:24px 16px}
   .form-nav .btn{width:100%}
 }
-/* 幅の狭いスマホ（400px 未満）：フッターのメニューを1列にする。「文字を大きく」のときはヘッダーの文字を少し戻して、はみ出さないようにする */
-@media (max-width:399px){
-  .footer-nav{grid-template-columns:1fr}
+/* スマホ（430px 以下）で「文字を大きく」のとき：校名とボタンの文字を少し戻して、1行に収める */
+@media (max-width:430px){
   html.is-large .brand{font-size:.9375rem}
   html.is-large .header-cta{font-size:.875rem;padding:0 .75em}
+}
+/* 幅の狭いスマホ（400px 未満）：フッターのメニューを1列にし、ヘッダーの校章と校名を少し小さくする */
+@media (max-width:399px){
+  .footer-nav{grid-template-columns:1fr}
+  .brand--head{gap:6px;font-size:.9375rem}
+  .brand__mark--s{width:28px;height:28px}
+}
+/* 375px より狭いスマホ（360px など）：校章を置く分、校名を2行にする */
+@media (max-width:374px){
+  .brand--head em{display:block}
 }
 /* とても狭い画面（320px など）：ヘッダーを少しだけ詰める */
 @media (max-width:359px){
