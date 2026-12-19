@@ -587,6 +587,12 @@
       html += "<div" + cls + "><dt>" + esc(labelOf(el)) + "</dt><dd>" + esc(v).replace(/\n/g, "<br>") + "</dd></div>";
     });
     dl.innerHTML = html;
+    // 何人かまとめて申し込むときは、学費に人数と合計を出す
+    var total = form.querySelector("[data-fee-total]"), n = extrasActive() + 1;
+    if (total) {
+      total.hidden = n < 2;
+      total.textContent = n < 2 ? "" : n + "名の合計 " + (Number(total.getAttribute("data-fee-total")) * n).toLocaleString("ja-JP") + "円（税込）";
+    }
   };
 
   // 手順を切り替えたら、その手順の見出しに読み上げの位置を移す（画面のスクロールは別に行う）

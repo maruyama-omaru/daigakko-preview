@@ -24,13 +24,15 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head-h) + 16px)
 html.is-ready{scroll-behavior:smooth}
 html.is-large{font-size:112.5%}
 body{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:1rem;line-height:1.7;letter-spacing:.02em;color:var(--ink);background:#fff;
-  overflow-wrap:anywhere;line-break:strict}
+  overflow-wrap:anywhere;line-break:strict;text-wrap:pretty;word-break:auto-phrase}  /* 文節で折り返し、最後の行に1〜2文字だけ落ちるのを防ぐ（対応していないブラウザでは、ふつうの折り返し） */
 h1,h2,h3,.cta-band__h,.faq-item summary,.rm-title,.flow__t,.news-title,.eyebrow,.hero__sub,.page-head__lead,.footer-tag,
 .chal,.chal-list li,.checks li,.keys dd,.sec-note,.features h3,.sec-head p,.teacher__role,.teacher__theme,.field > label{word-break:auto-phrase}
 h1,h2,h3{line-height:1.4}
 /* 本文の行の高さ：スマホの短い行は1.7、幅のある画面の長い行（35〜40字）は1.8 */
 @media (min-width:601px){body{line-height:1.8}}
 .nw{white-space:nowrap}
+[data-fee-total]{display:block;font-weight:700}  /* 申込みの確認：何人かまとめてのときの合計 */
+.ph{display:inline-block}  /* 見出しを文のまとまりで折り返す */
 img{max-width:100%;height:auto;display:block}
 /* 写真は <picture>（WebP と JPG の出し分け）で包んでいる。包みは箱として数えず、中の img がそのまま並ぶようにする */
 picture{display:contents}
@@ -70,7 +72,7 @@ a,button,summary,label{-webkit-tap-highlight-color:rgba(29,122,69,.12)}
 .brand em{font-style:normal;color:var(--accent)}
 .brand small{display:inline;font-size:.875rem;font-weight:400;color:var(--ink-3);margin-left:2px}
 /* ヘッダーの左上：校章＋校名＋英語名（2026-12-19）。狭い画面では、外まわりの英語を省いた小さい版の校章にする */
-.brand--head{display:flex;align-items:center;gap:10px;font-size:1.25rem}
+.brand--head{display:flex;align-items:center;gap:10px;min-height:44px;font-size:1.25rem}
 .brand__mark{flex:none;display:block;width:48px;height:48px}
 .brand__mark--s{display:none;width:32px;height:32px}
 .brand__ja,.brand__en{display:block}
@@ -400,7 +402,7 @@ dd .cnotes{margin-top:12px;font-size:.875rem;color:var(--ink-2)}
 
 /* ---------- 表（dl） ---------- */
 .dl{border-top:1px solid var(--ink)}
-.dl-row{display:grid;grid-template-columns:9em 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dl-row{display:grid;grid-template-columns:10em 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .dl dt{font-weight:700}
 .dl dd small{margin-top:4px}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -442,6 +444,7 @@ dd .cnotes{margin-top:12px;font-size:.875rem;color:var(--ink-2)}
 .route__ride{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:12px;padding-bottom:12px;font-size:.875rem;font-weight:700;color:var(--ink-2)}
 .route__ride::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:var(--accent)}
 .route__ride--walk::before{background:none;border-left:2px dashed var(--accent);width:0}
+.route__ride span{flex:1;min-width:0}
 .route__ride-ic{flex:none;width:22px;height:22px;color:var(--accent)}
 .route__ride small{flex-basis:100%;font-weight:400}
 .access-car{display:flex;gap:16px;align-items:flex-start;margin-top:24px;background:var(--paper-2);border-radius:24px;padding:24px 32px}
@@ -772,6 +775,7 @@ fieldset.field > legend{margin-bottom:8px}
 .ctab-dl .ic{width:20px;height:20px;flex:none}
 .ctab{width:100%;border-collapse:collapse;line-height:1.6}
 .ctab thead th{background:var(--ink);color:#fff;font-size:.875rem;font-weight:700;text-align:left;padding:12px 16px;white-space:nowrap}
+.ctab thead .ctab__h-ph{padding:12px 0;text-align:center}
 .ctab thead small{display:inline;margin-left:8px;color:#dcd7d9;font-weight:400}
 .ctab tbody th,.ctab td{padding:16px;vertical-align:top;text-align:left;border-top:2px solid #fff;transition:background-color .2s ease}
 .ctab .ctab__ph{width:56px;padding:16px 0;color:#fff;text-align:center;vertical-align:middle;font-size:1.25rem;font-weight:900}
@@ -912,6 +916,10 @@ html.is-large .header-in .brand{margin-right:auto}  /* メニューが隠れて�
   .ctab td.ctab__chal::before{content:"";position:absolute;top:0;left:16px;right:16px;border-top:1px dashed rgba(0,0,0,.16)}
   .news-item--thumb{grid-template-columns:1fr;gap:16px;padding:32px 0}
   .route{padding:24px 20px;border-radius:20px}
+  .route__h{gap:8px}
+  .access-car{word-break:normal}  /* 幅がせまく、文節で折ると短い行ばかりになるため */
+  .route__ic{width:40px;height:40px}
+  .route__tag{padding:1px 8px}
   .access-car{padding:20px;border-radius:20px}
   .access__map{border-radius:20px}
   .pnav ul{padding-top:16px;padding-bottom:16px}
@@ -952,6 +960,8 @@ html.is-large .header-in .brand{margin-right:auto}  /* メニューが隠れて�
   .t-body{gap:56px}
   .t-word,.t-chap{padding:24px 20px;border-radius:20px}
   .dl-row{grid-template-columns:1fr;gap:2px}
+  .keys div{padding:24px 16px}
+  .keys dd{letter-spacing:0}
   .chal{border-radius:16px}
   .sessions li{grid-template-columns:4.2em 1fr;gap:8px}
   .fields,.choices{grid-template-columns:1fr}
