@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@1,700;1,800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261221d">
+<link rel="stylesheet" href="css/style.css?v=20261221e">
 
 <script>(function(){var seen=false;try{seen=sessionStorage.getItem("dg-hero")==="1"}catch(e){}if(location.search.indexOf("skip-opening")>-1)seen=true;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)seen=true;if(!seen)document.documentElement.classList.add("hero-enter")})()</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "全国介護福祉大学校", "description": "介護のプロではなく、「自立支援のプロ」を育てる全15回", "inLanguage": "ja", "provider": {"@type": "Organization", "name": "一般社団法人全国介護支援協会", "url": "https://zenkaikyo.jp/"}, "offers": {"@type": "Offer", "price": 264000, "priceCurrency": "JPY", "category": "Paid"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Onsite", "courseSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Wednesday", "startTime": "19:00", "endTime": "21:00", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "STUDIO SEIBEI", "address": {"@type": "PostalAddress", "postalCode": "454-0005", "addressRegion": "愛知県", "addressLocality": "名古屋市中川区", "streetAddress": "西日置町10丁目107番2", "addressCountry": "JP"}}}}</script>
@@ -50,13 +50,12 @@
 </header>
 <main id="main">
   <section class="hero">
-    <div class="hero__photo"><picture><source media="(max-width: 900px)" type="image/webp" srcset="img/hero-sp-400.webp 400w, img/hero-sp-660.webp 660w" sizes="100vw" width="660" height="369"><source media="(max-width: 900px)" srcset="img/hero-sp.jpg" width="660" height="369"><source type="image/webp" srcset="img/hero-400.webp 400w, img/hero-800.webp 800w, img/hero-940.webp 940w" sizes="(max-width: 1100px) 100vw, 62vw"><img src="img/hero.jpg" alt="講演をする、全国介護支援協会 代表理事の吉田 貴宏と、話を聴く参加者" width="940" height="800" fetchpriority="high" decoding="async"></picture></div>
-    <p class="hero__vert en" aria-hidden="true">INDEPENDENCE SUPPORT</p>
+    <div class="hero__photo"><picture><source media="(max-width: 900px)" type="image/webp" srcset="img/hero-sp-400.webp 400w, img/hero-sp-674.webp 674w" sizes="100vw" width="674" height="377"><source media="(max-width: 900px)" srcset="img/hero-sp.jpg" width="674" height="377"><source media="(max-width: 1100px)" type="image/webp" srcset="img/hero-md-400.webp 400w, img/hero-md-777.webp 777w" sizes="100vw" width="777" height="380"><source media="(max-width: 1100px)" srcset="img/hero-md.jpg" width="777" height="380"><source type="image/webp" srcset="img/hero-400.webp 400w, img/hero-725.webp 725w" sizes="max(56vw, 784px)"><img src="img/hero.jpg" alt="講演をする、全国介護支援協会 代表理事の吉田 貴宏と、話を聴く参加者" width="725" height="594" fetchpriority="high" decoding="async"></picture></div>
     <div class="wrap hero__in">
       <div class="hero__txt">
         <p class="eyebrow">介護・障害福祉の現役職員のための学びの場</p>
         <h1><span class="hero__ln"><span>自立支援の、</span></span><span class="hero__ln"><span><em>プロ</em>になる。</span></span></h1>
-        <p class="hero__sub">介護のプロではなく、「自立支援のプロ」を育てる全15回。</p>
+        <p class="hero__sub"><span class="ph">介護のプロではなく、</span><span class="ph">「自立支援のプロ」を育てる全15回。</span></p>
         <ul class="hero__tags"><li>考え方</li><li aria-hidden="true">×</li><li>実践</li><li aria-hidden="true">×</li><li>発表</li></ul>
         <div class="hero__cta"><a class="btn btn--fill btn--lg" href="entry.html">受講を申し込む</a><a class="more" href="curriculum.html">カリキュラムを見る<span class="arrow-c" aria-hidden="true"><i>→</i></span></a></div>
       </div>
@@ -200,8 +199,8 @@
   </div>
 </footer>
 <a class="sticky-cta btn btn--fill" href="entry.html" data-sticky-cta>受講を申し込む</a>
-<script src="data/config.js?v=20261221d"></script>
-<script src="js/main.js?v=20261221d"></script>
+<script src="data/config.js?v=20261221e"></script>
+<script src="js/main.js?v=20261221e"></script>
 <script>(function(){var f=document.getElementById("pv-form");if(!f)return;var hex=function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")};if(document.documentElement.classList.contains("pv-locked"))document.getElementById("pv-pass").focus();f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("pv-pass").value.trim();crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(d){var x=hex(d);if(x==="0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"){try{localStorage.setItem("dg-preview",x)}catch(e){}document.documentElement.classList.remove("pv-locked");window.scrollTo(0,0);document.dispatchEvent(new Event("pv-unlocked"))}else{f.querySelector(".pv-gate__err").hidden=false}})})})()</script>
 </body>
 </html>

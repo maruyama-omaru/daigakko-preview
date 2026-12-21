@@ -164,10 +164,9 @@ html.menu-open .sticky-cta{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ---------- ヒーロー（トップ） ---------- */
 .hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden}
-.hero__photo{position:absolute;top:0;right:0;bottom:0;width:62%}
+.hero__photo{position:absolute;top:0;right:0;bottom:0;width:56%}
 .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 90%}
-.hero__photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 31.5%,rgba(255,255,255,.5) 37%,rgba(255,255,255,0) 47%);z-index:1}
-.hero__vert{position:absolute;right:16px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:.875rem;font-weight:700;letter-spacing:.3em;color:#fff;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hero__photo::before{content:"";position:absolute;inset:0;z-index:1}
 .hero__in{position:relative;z-index:2;width:100%}
 .hero__txt{max-width:560px;padding:64px 0}
 .eyebrow{font-weight:700;color:var(--gold-text);display:flex;align-items:center;gap:16px}
@@ -181,6 +180,21 @@ html.menu-open .sticky-cta{opacity:0;visibility:hidden;pointer-events:none}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
 .seal{position:absolute;z-index:3;left:56%;bottom:48px;width:128px;height:128px;border-radius:50%;background:#fff;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.875rem;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .seal .en{font-size:1.25rem;color:var(--accent);line-height:1.1}
+/* PC のトップ：会場の暗さに合わせた濃い茶の地に、写真の左端を溶かして白い文字を置く（2026-12-21 3案からA案に決定）。
+   1100px 以下は、写真が上・白地に墨色の文字のまま（下の max-width:1100px） */
+@media (min-width:1101px){
+  .hero{--night:28,21,19;background:rgb(var(--night));color:#fff}
+  .hero__photo img{object-position:50% 55%}
+  .hero__photo::before{background:linear-gradient(90deg,rgb(var(--night)) 0%,rgba(var(--night),.8) 8%,rgba(var(--night),.5) 16%,rgba(var(--night),.2) 25%,rgba(var(--night),0) 35%)}
+  .hero h1{font-size:4.5rem}
+  .hero h1 em{color:#7fd3a0}
+  .hero .eyebrow,.hero__tags li[aria-hidden]{color:#e3c88f}
+  .hero__tags{color:#fff}
+  .hero .more{color:#fff}
+  .hero .arrow-c{border-color:#fff;color:#fff}
+  .hero :focus-visible{outline-color:#fff}
+  .seal{left:auto;right:48px;bottom:40px;color:var(--ink)}
+}
 
 /* ---------- 写真の形 ---------- */
 .teacher__img .photo-note,.page-head__photo .photo-note{right:10%;bottom:8%}
@@ -838,7 +852,6 @@ html.is-large .header-in .brand{margin-right:auto}  /* メニューが隠れて�
   .page-head h1{font-size:2.5rem}
   .hero h1{font-size:3rem}
   .hero{flex-direction:column;align-items:stretch;min-height:0}
-  .hero__vert{display:none}
   .hero__photo{position:relative;width:100%;height:56vw;max-height:440px}
   .hero__photo::before{bottom:-1px;background:linear-gradient(0deg,#fff 0%,#fff 2px,rgba(255,255,255,0) 40%)}
   .hero__txt{padding:4px 0 64px}
@@ -949,7 +962,6 @@ html.is-large .header-in .brand{margin-right:auto}  /* メニューが隠れて�
   .h2,.concept h2,.cta-band__h{font-size:1.5rem}
   .page-head h1{font-size:2rem}
   .footer-bottom::before{left:16px;right:16px}
-  .hero__vert{display:none}
   .hero h1{font-size:2.5rem}
   .eyebrow{font-size:.875rem;gap:8px}
   .eyebrow::before{width:24px}
